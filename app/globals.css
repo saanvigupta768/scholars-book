@@ -3,25 +3,291 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-mocha: #6F4E37;
+  --color-mocha-shade: #5A3F2C;
+  --color-mocha-deep: #4A3324;
+  --color-mocha-warm: #8A6347;
+  --color-mocha-ink: #2E1F14;
+  --color-platinum: #E5E4E2;
+  --color-lavender: #E6E0F0;
+  --color-lavender-muted: #BDB4CE;
+
+  /* Sharp-banded real chrome CSS tokens */
+  --chrome-text: linear-gradient(
+    180deg,
+    #E6E0F0 0%,
+    #E5E4E2 38%,
+    #4A3324 49%,
+    #E5E4E2 54%,
+    #E6E0F0 78%,
+    #BDB4CE 100%
+  );
+  --chrome-button: linear-gradient(
+    180deg,
+    #E6E0F0 0%,
+    #E5E4E2 20%,
+    rgba(138, 99, 71, 0.24) 27%,
+    #E5E4E2 33%,
+    #E6E0F0 78%,
+    #BDB4CE 100%
+  );
+  --chrome-edge: linear-gradient(
+    135deg,
+    #E6E0F0 0%,
+    #E5E4E2 36%,
+    #4A3324 50%,
+    #E5E4E2 64%,
+    #BDB4CE 100%
+  );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: #6F4E37;
+  color: #E5E4E2;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #6F4E37;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 50% 18%, rgba(138, 99, 71, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 110% 90% at 50% 100%, rgba(74, 51, 36, 0.48) 0%, transparent 72%);
+  background-attachment: fixed;
+  color: rgba(229, 228, 226, 0.88);
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100vh;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Custom Mocha & Platinum Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #5A3F2C;
+}
+::-webkit-scrollbar-thumb {
+  background: #8A6347;
+  border-radius: 9999px;
+  border: 1px solid rgba(230, 224, 240, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E6E0F0;
+}
+
+/* Subtle Film Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Real Chrome Display Heading (only for display headings >= 32px & big numerals) */
+.chrome-heading {
+  font-family: var(--font-bevan), "Alfa Slab One", serif;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  background-image: var(--chrome-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 14px rgba(46, 31, 20, 0.42));
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .chrome-heading {
+    background-image: none;
+    color: #E5E4E2;
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .chrome-heading {
+    background-image: none !important;
+    color: #E5E4E2 !important;
+    filter: none !important;
+  }
+  .chrome-btn-fill {
+    background: #E5E4E2 !important;
+    color: #2E1F14 !important;
+    border: 2px solid #2E1F14 !important;
+  }
+}
+
+/* Chrome 1px Metallic Edge Border */
+.chrome-edge,
+.metallic-border-frame {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.chrome-edge::before,
+.metallic-border-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--chrome-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Chrome Button Fill */
+.chrome-btn-fill,
+.metallic-cta-btn {
+  background: var(--chrome-button);
+  color: #2E1F14;
+  font-weight: 700;
+  border: 1px solid rgba(230, 224, 240, 0.9);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    0 14px 28px -8px rgba(46, 31, 20, 0.52),
+    0 0 18px rgba(230, 224, 240, 0.3);
+  text-shadow: 0 1px 0 rgba(230, 224, 240, 0.55);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.22s ease;
+}
+.chrome-btn-fill:hover,
+.metallic-cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 18px 34px -8px rgba(46, 31, 20, 0.6),
+    0 0 26px rgba(230, 224, 240, 0.5);
+}
+.chrome-btn-fill:active,
+.metallic-cta-btn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* Platinum 3D Depth Card Surface */
+.platinum-surface {
+  position: relative;
+  background: linear-gradient(165deg, #EEEDEB 0%, #E5E4E2 58%, #DCDAD7 100%);
+  color: #2E1F14;
+  border-radius: 28px;
+  border: 1px solid rgba(230, 224, 240, 0.85);
+  box-shadow:
+    0 24px 48px -12px rgba(46, 31, 20, 0.44),
+    0 8px 20px -6px rgba(46, 31, 20, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+/* Platinum Translucent Glass Card */
+.platinum-glass {
+  position: relative;
+  background: linear-gradient(155deg, rgba(229, 228, 226, 0.92) 0%, rgba(230, 224, 240, 0.82) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #2E1F14;
+  border-radius: 28px;
+  border: 1px solid rgba(230, 224, 240, 0.9);
+  box-shadow:
+    0 20px 44px -10px rgba(46, 31, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Mocha Elevated Depth Card Surface */
+.mocha-surface {
+  position: relative;
+  background: linear-gradient(160deg, rgba(138, 99, 71, 0.34) 0%, rgba(90, 63, 44, 0.86) 55%, rgba(74, 51, 36, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #E5E4E2;
+  border-radius: 28px;
+  border: 1px solid rgba(229, 228, 226, 0.34);
+  box-shadow:
+    0 24px 48px -12px rgba(46, 31, 20, 0.5),
+    0 0 24px rgba(230, 224, 240, 0.1),
+    inset 0 1px 0 rgba(230, 224, 240, 0.3);
+}
+
+/* Floating Glass Pill Navbar */
+.glass-pill {
+  position: relative;
+  background: linear-gradient(135deg, rgba(90, 63, 44, 0.82) 0%, rgba(111, 78, 55, 0.76) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 228, 226, 0.42);
+  box-shadow:
+    0 18px 36px -10px rgba(46, 31, 20, 0.52),
+    0 0 22px rgba(230, 224, 240, 0.14),
+    inset 0 1px 0 rgba(230, 224, 240, 0.45);
+}
+
+/* Legacy class alias for sub-pages */
+.headline-chunky {
+  font-family: var(--font-bevan), "Alfa Slab One", serif;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Focus rings strictly adhering to Mocha/Platinum/Lavender contrast */
+.focus-on-mocha:focus-visible {
+  outline: 2px solid #E6E0F0;
+  outline-offset: 2px;
+}
+
+.focus-on-platinum:focus-visible {
+  outline: 2px solid #2E1F14;
+  outline-offset: 2px;
+}
+
+/* Phone landscape compact hero tuning */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-landscape-section {
+    padding-top: 5rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .hero-landscape-grid {
+    display: grid !important;
+    grid-template-columns: 0.85fr 1.15fr !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+  }
+  .hero-landscape-anchor {
+    height: 56svh !important;
+    min-height: 175px !important;
+    max-height: 220px !important;
+  }
+  .hero-landscape-copy {
+    gap: 0.45rem !important;
+  }
+  .hero-landscape-copy h1 {
+    font-size: 1.75rem !important;
+  }
+  .hero-landscape-copy h2 {
+    font-size: 0.95rem !important;
+  }
+  .hero-landscape-copy p {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
   }
 }
