@@ -103,15 +103,15 @@ export default function AdminDashboardPage() {
 
   if (!twoFactorPassed) {
     return (
-      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center radial-lavender-hero">
+      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center ">
         <div className="max-w-md w-full">
           <Card variant="mocha" padding="lg" className="text-center space-y-6">
-            <div className="w-16 h-16 rounded-full bg-lavender/15 text-lavender flex items-center justify-center mx-auto border border-platinum/35">
-              <Lock className="w-8 h-8 text-lavender stroke-[2]" />
+            <div className="w-16 h-16 rounded-full bg-ice/15 text-ice flex items-center justify-center mx-auto border border-platinum/35">
+              <Lock className="w-8 h-8 text-ice stroke-[2]" />
             </div>
 
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-lavender text-mocha-ink font-medium">
+              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-ice text-ink-900 font-medium">
                 Admin Area Restricted
               </span>
               <h1 className="headline-chunky text-2xl sm:text-3xl text-platinum mt-3 mb-1">
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
               />
 
               {twoFactorError && (
-                <p className="text-xs text-lavender font-mono underline">{twoFactorError}</p>
+                <p className="text-xs text-ice font-mono underline">{twoFactorError}</p>
               )}
 
               <Button
@@ -157,7 +157,7 @@ export default function AdminDashboardPage() {
                   loginAs("admin");
                   setTwoFactorPassed(true);
                 }}
-                className="text-xs font-mono text-lavender hover:underline focus-on-mocha"
+                className="text-xs font-mono text-ice hover:underline focus-on-dark"
               >
                 One-Click Quick Admin Bypass (9999)
               </button>
@@ -171,15 +171,15 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen pt-28 pb-16 px-4 sm:px-8 max-w-7xl mx-auto space-y-8">
       {/* Top Banner */}
-      <div className="p-6 sm:p-8 rounded-4xl mocha-surface metallic-border-frame flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-4xl ink-card-dark border border-ink-900/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-lavender text-mocha-ink font-medium flex items-center gap-1.5">
-              <ShieldAlert className="w-3.5 h-3.5 text-mocha-ink" />
-              Administrator &amp; Compliance Console [Demo]
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-ice text-ink-900 font-medium flex items-center gap-1.5">
+              <ShieldAlert className="w-3.5 h-3.5 text-ink-900" />
+              Administrator &amp; Compliance Console
             </span>
             <span className="font-mono text-xs text-platinum/85">
-              Actor: <strong className="text-lavender">admin_super (Adm001)</strong>
+              Actor: <strong className="text-ice">admin_super (Adm001)</strong>
             </span>
           </div>
 
@@ -205,46 +205,46 @@ export default function AdminDashboardPage() {
       </div>
 
       {actionNotice && (
-        <div className="p-3.5 rounded-2xl mocha-surface text-lavender text-xs font-mono text-center">
+        <div className="p-3.5 rounded-2xl ink-card-dark text-ice text-xs font-mono text-center">
           ✓ {actionNotice}
         </div>
       )}
 
-      {/* KPI Overview Metrics Cards (Labelled [Demo]) */}
+      {/* KPI Overview Metrics Cards (Labelled) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Verified Tutors [Demo]
+            Verified Tutors
           </span>
           <div className="font-display text-2xl text-platinum">
             {metrics.verifiedTutors}
           </div>
-          <span className="text-[10px] font-mono text-lavender">100% KYC Approved</span>
+          <span className="text-[10px] font-mono text-ice">100% KYC Approved</span>
         </div>
 
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Active Tuitions [Demo]
+            Active Tuitions
           </span>
           <div className="font-display text-2xl text-platinum">
             {metrics.activeTuitions}
           </div>
-          <span className="text-[10px] font-mono text-lavender">12-Class Cycles</span>
+          <span className="text-[10px] font-mono text-ice">12-Class Cycles</span>
         </div>
 
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Payments Held [Demo]
+            Payments Held
           </span>
           <div className="font-display text-2xl text-platinum">
             ₹{(metrics.escrowFundsHeld / 100000).toFixed(1)}L
           </div>
-          <span className="text-[10px] font-mono text-lavender">Secure Payments</span>
+          <span className="text-[10px] font-mono text-ice">Secure Payments</span>
         </div>
 
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Sessions Logged [Demo]
+            Sessions Logged
           </span>
           <div className="font-display text-2xl text-platinum">
             {metrics.totalSessionsTracked.toLocaleString()}
@@ -252,21 +252,21 @@ export default function AdminDashboardPage() {
           <span className="text-[10px] font-mono text-platinum/85">Scholar&apos;s Book</span>
         </div>
 
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Pending KYC [Demo]
+            Pending KYC
           </span>
-          <div className="font-display text-2xl text-lavender">
+          <div className="font-display text-2xl text-ice">
             {metrics.pendingKycCount}
           </div>
           <span className="text-[10px] font-mono text-platinum/85">Awaiting Inspection</span>
         </div>
 
-        <div className="p-4 rounded-3xl mocha-surface space-y-1">
+        <div className="p-4 rounded-3xl ink-card-dark space-y-1">
           <span className="font-mono text-[10px] uppercase text-platinum/80 block">
-            Payment Holds [Demo]
+            Payment Holds
           </span>
-          <div className="font-display text-2xl text-lavender">
+          <div className="font-display text-2xl text-ice">
             {metrics.activePaymentHolds}
           </div>
           <span className="text-[10px] font-mono text-platinum/85">Dispute Desk</span>
@@ -274,14 +274,14 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Admin Sub-Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-3xl mocha-surface">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-3xl ink-card-dark">
         <button
           type="button"
           onClick={() => setActiveTab("kyc")}
-          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-mocha ${
+          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-dark ${
             activeTab === "kyc"
-              ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-              : "text-platinum/90 hover:text-lavender"
+              ? "bg-platinum text-ink-900 font-medium shadow-sm"
+              : "text-platinum/90 hover:text-ice"
           }`}
         >
           KYC Verification Queue ({kycQueue.filter((k) => k.status === "PENDING").length})
@@ -290,10 +290,10 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab("payments")}
-          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-mocha ${
+          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-dark ${
             activeTab === "payments"
-              ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-              : "text-platinum/90 hover:text-lavender"
+              ? "bg-platinum text-ink-900 font-medium shadow-sm"
+              : "text-platinum/90 hover:text-ice"
           }`}
         >
           Hold / Release Queries ({paymentQueries.length})
@@ -302,10 +302,10 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab("users")}
-          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-mocha ${
+          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-dark ${
             activeTab === "users"
-              ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-              : "text-platinum/90 hover:text-lavender"
+              ? "bg-platinum text-ink-900 font-medium shadow-sm"
+              : "text-platinum/90 hover:text-ice"
           }`}
         >
           User Registry &amp; Directory
@@ -314,10 +314,10 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab("audit")}
-          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-mocha ${
+          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-dark ${
             activeTab === "audit"
-              ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-              : "text-platinum/90 hover:text-lavender"
+              ? "bg-platinum text-ink-900 font-medium shadow-sm"
+              : "text-platinum/90 hover:text-ice"
           }`}
         >
           Immutable Audit Logs
@@ -326,10 +326,10 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab("reports")}
-          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-mocha ${
+          className={`px-4 py-2 rounded-2xl text-xs font-mono uppercase tracking-wider transition-all focus-on-dark ${
             activeTab === "reports"
-              ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-              : "text-platinum/90 hover:text-lavender"
+              ? "bg-platinum text-ink-900 font-medium shadow-sm"
+              : "text-platinum/90 hover:text-ice"
           }`}
         >
           Analytics Reports
@@ -339,16 +339,16 @@ export default function AdminDashboardPage() {
       {/* TAB 1: KYC VERIFICATION QUEUE */}
       {activeTab === "kyc" && (
         <Card variant="platinum" padding="lg" tilt={false}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-mocha/15 mb-6 gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-ink-900/15 mb-6 gap-2">
             <div>
-              <h2 className="font-display text-2xl text-mocha-ink">
+              <h2 className="font-display text-2xl text-ink-900">
                 Tutor Accreditation Queue
               </h2>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Inspect masked government IDs, police clearance letters, and university credentials.
               </p>
             </div>
-            <span className="font-mono text-xs text-mocha-ink font-medium">
+            <span className="font-mono text-xs text-ink-900 font-medium">
               Masking Active: Sensitive Identifiers Concealed
             </span>
           </div>
@@ -357,33 +357,33 @@ export default function AdminDashboardPage() {
             {kycQueue.map((item) => (
               <div
                 key={item.tutorId}
-                className="p-5 rounded-3xl bg-platinum-highlight border border-mocha/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+                className="p-5 rounded-3xl bg-platinum border border-ink-900/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
               >
                 <div className="space-y-2 max-w-xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-mocha-ink text-lg">
+                    <span className="font-display text-ink-900 text-lg">
                       {formatTutorDisplayName(item.name)}
                     </span>
-                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-platinum border border-mocha/20 text-mocha-ink font-medium">
+                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-platinum border border-ink-900/20 text-ink-900 font-medium">
                       ID: {item.tutorId}
                     </span>
-                    <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink border border-mocha/20 font-medium">
+                    <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-ice text-ink-900 border border-ink-900/20 font-medium">
                       {item.status}
                     </span>
                   </div>
 
-                  <p className="text-xs text-mocha-shade">
+                  <p className="text-xs text-ink-700">
                     {item.highestDegree} • {item.institution} • Contact: {item.phone}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 text-[11px] font-mono text-mocha-ink pt-1">
-                    <span className="px-2.5 py-1 rounded-xl bg-platinum border border-mocha/20">
+                  <div className="flex flex-wrap gap-2 text-[11px] font-mono text-ink-900 pt-1">
+                    <span className="px-2.5 py-1 rounded-xl bg-platinum border border-ink-900/20">
                       Aadhaar: <strong>{item.aadhaarMasked}</strong>
                     </span>
-                    <span className="px-2.5 py-1 rounded-xl bg-platinum border border-mocha/20">
+                    <span className="px-2.5 py-1 rounded-xl bg-platinum border border-ink-900/20">
                       PAN: <strong>{item.panMasked}</strong>
                     </span>
-                    <span className="px-2.5 py-1 rounded-xl bg-lavender/75 text-mocha-ink border border-mocha/20 flex items-center gap-1">
+                    <span className="px-2.5 py-1 rounded-xl bg-ice/75 text-ink-900 border border-ink-900/20 flex items-center gap-1">
                       <FileText className="w-3 h-3" /> PCC: {item.policeVerificationFile}
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export default function AdminDashboardPage() {
                       </Button>
                     </>
                   ) : (
-                    <span className="font-mono text-xs text-mocha-ink font-medium">
+                    <span className="font-mono text-xs text-ink-900 font-medium">
                       Action Recorded
                     </span>
                   )}
@@ -424,20 +424,20 @@ export default function AdminDashboardPage() {
       {/* TAB 2: HOLD / RELEASE PAYMENT QUERIES */}
       {activeTab === "payments" && (
         <Card variant="platinum" padding="lg" tilt={false}>
-          <div className="flex items-center justify-between pb-4 border-b border-mocha/15 mb-6">
+          <div className="flex items-center justify-between pb-4 border-b border-ink-900/15 mb-6">
             <div>
-              <h2 className="font-display text-2xl text-mocha-ink">
+              <h2 className="font-display text-2xl text-ink-900">
                 Payment Hold &amp; Release Queries
               </h2>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Payment dispute resolution table for timetable changes, refunds, and milestone holds.
               </p>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-mocha/20 bg-platinum-highlight/70">
+          <div className="overflow-x-auto rounded-3xl border border-ink-900/20 bg-platinum/70">
             <table className="w-full text-left text-xs">
-              <thead className="bg-lavender/65 text-mocha-ink font-mono uppercase text-[11px] border-b border-mocha/20">
+              <thead className="bg-ice/65 text-ink-900 font-mono uppercase text-[11px] border-b border-ink-900/20">
                 <tr>
                   <th className="p-3.5">Query ID</th>
                   <th className="p-3.5">Tuition ID</th>
@@ -450,21 +450,21 @@ export default function AdminDashboardPage() {
               </thead>
               <tbody className="divide-y divide-mocha/15">
                 {paymentQueries.map((q) => (
-                  <tr key={q.id} className="hover:bg-lavender/30 transition-colors">
-                    <td className="p-3.5 font-mono font-medium text-mocha-ink">{q.id}</td>
-                    <td className="p-3.5 font-mono text-mocha-ink">{q.tuitionId}</td>
+                  <tr key={q.id} className="hover:bg-ice/30 transition-colors">
+                    <td className="p-3.5 font-mono font-medium text-ink-900">{q.id}</td>
+                    <td className="p-3.5 font-mono text-ink-900">{q.tuitionId}</td>
                     <td className="p-3.5">
-                      <div className="font-medium text-mocha-ink">{formatStudentDisplayName(q.studentName)}</div>
-                      <div className="text-[10px] text-mocha-shade">Tutor: {formatTutorDisplayName(q.tutorName)}</div>
+                      <div className="font-medium text-ink-900">{formatStudentDisplayName(q.studentName)}</div>
+                      <div className="text-[10px] text-ink-700">Tutor: {formatTutorDisplayName(q.tutorName)}</div>
                     </td>
-                    <td className="p-3.5 font-mono font-medium text-mocha-ink">
+                    <td className="p-3.5 font-mono font-medium text-ink-900">
                       ₹{q.amount.toLocaleString("en-IN")}
                     </td>
-                    <td className="p-3.5 text-mocha-shade max-w-[240px]">
+                    <td className="p-3.5 text-ink-700 max-w-[240px]">
                       {q.reason}
                     </td>
                     <td className="p-3.5 whitespace-nowrap">
-                      <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink border border-mocha/20 font-medium">
+                      <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-ice text-ink-900 border border-ink-900/20 font-medium">
                         {q.status}
                       </span>
                     </td>
@@ -474,20 +474,20 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleResolvePayment(q.id, "RELEASED")}
-                            className="px-3 py-1 rounded-full metallic-cta-btn font-mono text-[11px] focus-on-platinum"
+                            className="px-3 py-1 rounded-full metallic-cta-btn font-mono text-[11px] focus-on-light"
                           >
                             Release
                           </button>
                           <button
                             type="button"
                             onClick={() => handleResolvePayment(q.id, "REFUNDED")}
-                            className="px-3 py-1 rounded-full bg-mocha-deep text-platinum font-mono text-[11px] hover:bg-mocha-ink focus-on-platinum"
+                            className="px-3 py-1 rounded-full bg-ink-950 text-platinum font-mono text-[11px] hover:bg-ink-900 focus-on-light"
                           >
                             Refund
                           </button>
                         </div>
                       ) : (
-                        <span className="font-mono text-[11px] text-mocha-ink font-medium">
+                        <span className="font-mono text-[11px] text-ink-900 font-medium">
                           Resolved
                         </span>
                       )}
@@ -503,12 +503,12 @@ export default function AdminDashboardPage() {
       {/* TAB 3: USER REGISTRY */}
       {activeTab === "users" && (
         <Card variant="platinum" padding="lg" tilt={false}>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-mocha/15 gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-ink-900/15 gap-4 mb-6">
             <div>
-              <h2 className="font-display text-2xl text-mocha-ink">
+              <h2 className="font-display text-2xl text-ink-900">
                 Platform User Registry
               </h2>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Search and audit active parent accounts and accredited tutors.
               </p>
             </div>
@@ -524,43 +524,43 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-3xl bg-platinum-highlight border border-mocha/20 space-y-2">
+            <div className="p-4 rounded-3xl bg-platinum border border-ink-900/20 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase font-medium text-mocha-shade">
-                  Student Account [Demo]
+                <span className="font-mono text-[10px] uppercase font-medium text-ink-700">
+                  Student Account
                 </span>
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-medium">
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-medium">
                   Enrolled
                 </span>
               </div>
-              <h3 className="font-display text-mocha-ink text-base">
+              <h3 className="font-display text-ink-900 text-base">
                 Learner A. (Parent: Guardian A.)
               </h3>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Student ID: <strong>Ro2512Sh_</strong> • Class XII (CBSE) • Demo Locality
               </p>
-              <div className="text-[11px] font-mono text-mocha-ink pt-1 border-t border-mocha/15 flex justify-between">
+              <div className="text-[11px] font-mono text-ink-900 pt-1 border-t border-ink-900/15 flex justify-between">
                 <span>Active Tuitions: 1</span>
                 <span>DPDP Consent: Granted</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-3xl bg-platinum-highlight border border-mocha/20 space-y-2">
+            <div className="p-4 rounded-3xl bg-platinum border border-ink-900/20 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase font-medium text-mocha-shade">
-                  Faculty Account [Demo]
+                <span className="font-mono text-[10px] uppercase font-medium text-ink-700">
+                  Faculty Account
                 </span>
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-medium">
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-medium">
                   Verified Shield
                 </span>
               </div>
-              <h3 className="font-display text-mocha-ink text-base">
+              <h3 className="font-display text-ink-900 text-base">
                 Mentor A. (Demo Tutor)
               </h3>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Tutor ID: <strong>He0111ya</strong> • M.Sc. Applied Physics • Working Radius A
               </p>
-              <div className="text-[11px] font-mono text-mocha-ink pt-1 border-t border-mocha/15 flex justify-between">
+              <div className="text-[11px] font-mono text-ink-900 pt-1 border-t border-ink-900/15 flex justify-between">
                 <span>Active Batches: 1 Home + 1 Batch</span>
                 <span>Annual Fee: Paid (Refundable)</span>
               </div>
@@ -572,12 +572,12 @@ export default function AdminDashboardPage() {
       {/* TAB 4: IMMUTABLE AUDIT LOG */}
       {activeTab === "audit" && (
         <Card variant="platinum" padding="lg" tilt={false}>
-          <div className="flex items-center justify-between pb-4 border-b border-mocha/15 mb-6">
+          <div className="flex items-center justify-between pb-4 border-b border-ink-900/15 mb-6">
             <div>
-              <h2 className="font-display text-2xl text-mocha-ink">
+              <h2 className="font-display text-2xl text-ink-900">
                 Platform Compliance Audit Trail
               </h2>
-              <p className="text-xs text-mocha-shade">
+              <p className="text-xs text-ink-700">
                 Chronological immutable event ledger of verification and financial disbursements.
               </p>
             </div>
@@ -587,15 +587,15 @@ export default function AdminDashboardPage() {
             {auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono"
+                className="p-3.5 rounded-2xl bg-platinum border border-ink-900/20 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono"
               >
                 <div>
-                  <span className="text-mocha-shade">[{log.timestamp}]</span>{" "}
-                  <strong className="text-mocha-ink">{log.actor}</strong>:{" "}
-                  <span className="text-mocha-ink font-medium">{log.action}</span> on{" "}
+                  <span className="text-ink-700">[{log.timestamp}]</span>{" "}
+                  <strong className="text-ink-900">{log.actor}</strong>:{" "}
+                  <span className="text-ink-900 font-medium">{log.action}</span> on{" "}
                   <span className="underline">{log.targetId}</span>
                 </div>
-                <div className="text-[11px] text-mocha-shade sm:text-right max-w-sm">
+                <div className="text-[11px] text-ink-700 sm:text-right max-w-sm">
                   {log.details}
                 </div>
               </div>
@@ -607,14 +607,14 @@ export default function AdminDashboardPage() {
       {/* TAB 5: REPORTS PLACEHOLDER */}
       {activeTab === "reports" && (
         <Card variant="platinum" padding="lg" tilt={false} className="text-center py-12 space-y-4">
-          <FileText className="w-12 h-12 text-mocha-ink mx-auto" />
-          <h2 className="font-display text-2xl text-mocha-ink">
+          <FileText className="w-12 h-12 text-ink-900 mx-auto" />
+          <h2 className="font-display text-2xl text-ink-900">
             Operational Analytics &amp; Reports (Phase 2)
           </h2>
-          <p className="text-xs sm:text-sm text-mocha-shade max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-700 max-w-md mx-auto leading-relaxed">
             Automated compliance reports, GST tax invoices for tutor payouts, and board-level syllabus completion analytics will be generated in Phase 2 with Supabase server functions.
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender text-mocha-ink font-mono text-xs font-medium border border-mocha/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ice text-ink-900 font-mono text-xs font-medium border border-ink-900/20">
             Mock Placeholder Module
           </div>
         </Card>

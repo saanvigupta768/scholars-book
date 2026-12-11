@@ -18,10 +18,10 @@ export function Badge({
   };
 
   const variantClasses = {
-    lavender: "bg-lavender text-mocha-ink border border-platinum font-medium shadow-sm",
-    platinum: "bg-platinum text-mocha-ink border border-mocha/20 font-medium",
-    mocha: "bg-mocha-deep text-platinum border border-platinum/35 font-medium",
-    outline: "border border-platinum/55 text-lavender bg-mocha-shade/50",
+    lavender: "bg-ice text-ink-900 border border-platinum font-medium shadow-sm",
+    platinum: "bg-platinum text-ink-900 border border-ink-900/20 font-medium",
+    mocha: "bg-ink-950 text-platinum border border-platinum/35 font-medium",
+    outline: "border border-platinum/55 text-ice bg-ink-950/50",
   };
 
   return (

@@ -6,17 +6,17 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen pt-32 pb-20 px-4 flex items-center justify-center radial-lavender-hero text-center">
+    <div className="min-h-screen pt-32 pb-20 px-4 flex items-center justify-center  text-center">
       <div className="max-w-md w-full space-y-6">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-lavender via-platinum to-lavender text-mocha-ink flex items-center justify-center mx-auto shadow-lavender-glow">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-ice via-platinum to-steel text-ink-900 flex items-center justify-center mx-auto shadow-depth-card">
           <BookOpen className="w-8 h-8 stroke-[2.4]" />
         </div>
 
         <div className="space-y-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-lavender block">
+          <span className="font-mono text-xs uppercase tracking-widest text-ice block">
             Error 404 • Page Not Found
           </span>
-          <h1 className="chrome-heading text-4xl sm:text-5xl">
+          <h1 className="ink-heading text-4xl sm:text-5xl">
             Lost Between Pages
           </h1>
           <p className="text-sm text-platinum/85 leading-relaxed">
@@ -25,7 +25,7 @@ export default function NotFound() {
         </div>
 
         <div className="pt-4 flex justify-center">
-          <Link href="/" className="focus-on-mocha rounded-full">
+          <Link href="/" className="focus-on-dark rounded-full">
             <Button variant="lavender" size="md" leftIcon={<ArrowLeft className="w-4 h-4" />}>
               Return to Homepage
             </Button>

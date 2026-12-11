@@ -27,7 +27,7 @@ export function Stepper({
       <div className="flex items-center justify-between relative">
         <div
           aria-hidden="true"
-          className="absolute top-5 left-4 right-4 h-0.5 bg-mocha/20 z-0"
+          className="absolute top-5 left-4 right-4 h-0.5 bg-ink-900/20 z-0"
         />
 
         {steps.map((step, idx) => {
@@ -46,10 +46,10 @@ export function Stepper({
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-mono text-xs sm:text-sm font-medium transition-all duration-300 ${
                   isCompleted
-                    ? "bg-mocha text-platinum shadow-md border border-lavender"
+                    ? "bg-ink-900 text-platinum shadow-md border border-ice"
                     : isCurrent
-                    ? "bg-lavender text-mocha-ink shadow-lavender-glow scale-110 ring-4 ring-mocha/20 border border-white"
-                    : "bg-platinum-muted text-mocha-shade border border-mocha/25"
+                    ? "bg-ice text-ink-900 shadow-depth-card scale-110 ring-4 ring-mocha/20 border border-white"
+                    : "bg-platinum-muted text-ink-700 border border-ink-900/25"
                 }`}
               >
                 {isCompleted ? <Check className="w-4 h-4 stroke-[2.5]" /> : step.id}
@@ -58,13 +58,13 @@ export function Stepper({
               <div className="hidden sm:block text-center mt-2 max-w-[120px]">
                 <div
                   className={`font-mono text-[11px] uppercase tracking-wider ${
-                    isCurrent ? "text-mocha-ink font-medium" : "text-mocha-shade"
+                    isCurrent ? "text-ink-900 font-medium" : "text-ink-700"
                   }`}
                 >
                   {step.title}
                 </div>
                 {step.subtitle && (
-                  <div className="text-[10px] text-mocha-shade/85">{step.subtitle}</div>
+                  <div className="text-[10px] text-ink-700/85">{step.subtitle}</div>
                 )}
               </div>
             </div>

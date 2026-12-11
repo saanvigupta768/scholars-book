@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star, BookOpen, CheckCircle, Clock, Calendar } from "lucide-react";
 import { tuitionService } from "@/lib/services/tuitionService";
 import { ScholarBookSession } from "@/lib/types";
@@ -8,8 +8,6 @@ import { formatTutorDisplayName } from "@/lib/utils/displayCopy";
 
 export interface ScholarsBookSectionProps {
   sectionRef?: React.RefObject<HTMLElement>;
-  activeSpreadExternal?: number | null;
-  flipProgressExternal?: number; // 0..1 continuous progress within spread
   onDataReady?: () => void;
 }
 
@@ -21,72 +19,74 @@ function SessionPageContent({
   tutorName: string;
 }) {
   return (
-    <div className="h-full flex flex-col justify-between p-5 sm:p-7 relative overflow-hidden text-mocha-ink">
+    <div className="h-full flex flex-col justify-between p-5 sm:p-7 relative overflow-hidden text-ink-900 select-none">
       {/* Subtle watermark positioned cleanly at top-right beneath header */}
       <div
         aria-hidden="true"
-        className="absolute right-5 top-14 font-display text-6xl sm:text-7xl text-mocha/[0.06] pointer-events-none select-none"
+        className="absolute right-5 top-14 font-display text-6xl sm:text-7xl text-ink-900/[0.06] pointer-events-none select-none"
       >
         #{session.sessionNumber}
       </div>
 
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-mocha/15 mb-4">
+        <div className="flex items-center justify-between pb-3 border-b border-ink-900/15 mb-4">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-mocha-ink" />
-            <span className="font-mono text-xs font-medium text-mocha-ink uppercase tracking-wider">
+            <BookOpen className="w-4 h-4 text-ink-900" />
+            <span className="font-mono text-xs font-medium text-ink-900 uppercase tracking-wider">
               Session {session.sessionNumber} of 12
             </span>
           </div>
-          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-medium flex items-center gap-1 border border-mocha/15">
+          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-medium flex items-center gap-1 border border-ink-900/15">
             <CheckCircle className="w-3 h-3" />
-            {session.status === "completed" ? "Verified [Demo]" : "Scheduled [Demo]"}
+            {session.status === "completed" ? "Verified" : "Scheduled"}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono text-mocha-shade">
-          <span className="flex items-center gap-1 bg-platinum-highlight px-2.5 py-1 rounded-xl border border-mocha/15">
-            <Calendar className="w-3.5 h-3.5 text-mocha-ink" /> {session.date}
+        <div className="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono text-ink-700">
+          <span className="flex items-center gap-1 bg-platinum px-2.5 py-1 rounded-xl border border-ink-900/15">
+            <Calendar className="w-3.5 h-3.5 text-ink-900" /> {session.date}
           </span>
-          <span className="flex items-center gap-1 bg-platinum-highlight px-2.5 py-1 rounded-xl border border-mocha/15">
-            <Clock className="w-3.5 h-3.5 text-mocha-ink" /> {session.startTime} – {session.endTime}
+          <span className="flex items-center gap-1 bg-platinum px-2.5 py-1 rounded-xl border border-ink-900/15">
+            <Clock className="w-3.5 h-3.5 text-ink-900" /> {session.startTime} – {session.endTime}
           </span>
         </div>
 
         <div className="mb-3">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-mocha-shade block mb-1">
+          <span className="text-[10px] uppercase font-mono tracking-wider text-ink-700 block mb-1">
             Curriculum Topic Covered:
           </span>
-          <h4 className="font-display text-base sm:text-lg text-mocha-ink leading-snug">
+          <h4 className="font-display text-base sm:text-lg text-ink-900 leading-snug">
             {session.topic}
           </h4>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/15 mb-3">
-          <span className="text-[10px] uppercase font-mono tracking-wider text-mocha-ink font-medium block mb-1">
+        <div className="p-3.5 rounded-2xl bg-platinum/90 border border-ink-900/15 mb-3">
+          <span className="text-[10px] uppercase font-mono tracking-wider text-ink-900 font-medium block mb-1">
             {tutorName} Remarks:
           </span>
-          <p className="text-xs sm:text-sm text-mocha-shade italic leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-700 italic leading-relaxed">
             &ldquo;{session.tutorRemarks}&rdquo;
           </p>
         </div>
       </div>
 
-      <div className="pt-3 border-t border-mocha/15 flex items-center justify-between">
-        <div className="flex items-center gap-1">
+      <div className="pt-3 border-t border-ink-900/15 flex items-center justify-between">
+        <div className="flex items-center gap-1" aria-label={`Rated ${session.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, i) => (
             <Star
               key={i}
               className={`w-3.5 h-3.5 ${
-                i < session.rating ? "fill-mocha text-mocha" : "text-mocha/25"
+                i < session.rating
+                  ? "fill-ink-900 text-ink-900"
+                  : "fill-transparent text-ink-900/25"
               }`}
             />
           ))}
-          <span className="text-xs font-mono text-mocha-ink font-medium ml-1">
+          <span className="text-xs font-mono text-ink-900 font-medium ml-1">
             {session.rating}.0
           </span>
         </div>
-        <span className="text-[11px] font-mono text-mocha-ink font-medium">
+        <span className="text-[11px] font-mono text-ink-900 font-medium">
           {session.parentSignOff ? "✓ Parent Signed Off" : "Pending Sign-Off"}
         </span>
       </div>
@@ -96,15 +96,47 @@ function SessionPageContent({
 
 export function ScholarsBookSection({
   sectionRef,
-  activeSpreadExternal = null,
-  flipProgressExternal = 0,
   onDataReady,
 }: ScholarsBookSectionProps) {
   const [sessions, setSessions] = useState<ScholarBookSession[]>([]);
-  const [tutorDisplay, setTutorDisplay] = useState("Mentor A. (Demo Tutor)");
-  const [manualPairIndex, setManualPairIndex] = useState(0);
-  const onDataReadyRef = React.useRef(onDataReady);
+  const [tutorDisplay, setTutorDisplay] = useState("Mentor A.");
+  const [activeSpread, setActiveSpread] = useState(0); // 0..5 for desktop two-page
+  const [mobilePage, setMobilePage] = useState(0); // 0..11 for <768px single-page
+  const [turningLeaves, setTurningLeaves] = useState<Set<number>>(new Set());
+  const [mobileTurning, setMobileTurning] = useState<"next" | "prev" | null>(null);
+  const [isFlipping, setIsFlipping] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [lowEndDevice, setLowEndDevice] = useState(false);
+
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const timersRef = useRef<number[]>([]);
+  const onDataReadyRef = useRef(onDataReady);
   onDataReadyRef.current = onDataReady;
+
+  const clearTimers = () => {
+    timersRef.current.forEach((t) => window.clearTimeout(t));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    const checkEnv = () => {
+      setIsMobile(window.innerWidth < 768);
+      setPrefersReducedMotion(
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+      const nav = navigator as Navigator & { deviceMemory?: number };
+      const mem = nav.deviceMemory;
+      const cores = navigator.hardwareConcurrency;
+      setLowEndDevice(
+        (typeof mem === "number" && mem <= 2) ||
+          (typeof cores === "number" && cores <= 4 && window.innerWidth < 768)
+      );
+    };
+    checkEnv();
+    window.addEventListener("resize", checkEnv);
+    return () => window.removeEventListener("resize", checkEnv);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -118,151 +150,424 @@ export function ScholarsBookSection({
     });
     return () => {
       mounted = false;
+      clearTimers();
     };
   }, []);
 
-  const totalPairs = Math.max(1, Math.ceil(sessions.length / 2));
-  const activePair =
-    activeSpreadExternal !== null
-      ? Math.max(0, Math.min(totalPairs - 1, activeSpreadExternal))
-      : manualPairIndex;
+  const totalSpreads = Math.max(1, Math.ceil(sessions.length / 2));
+  const totalLeaves = Math.max(0, totalSpreads - 1);
 
-  const leftSession = sessions[activePair * 2];
-  const rightSession = sessions[activePair * 2 + 1];
-  const nextLeftSession = sessions[Math.min(totalPairs - 1, activePair + 1) * 2];
+  const goToSpread = useCallback(
+    (targetSpread: number) => {
+      if (isFlipping) return;
+      const clamped = Math.max(0, Math.min(totalSpreads - 1, targetSpread));
+      if (clamped === activeSpread) return;
 
-  // Smooth CSS-3D page turn angle driven by scroll progress within current spread
-  const turnAngle =
-    activeSpreadExternal !== null && activePair < totalPairs - 1
-      ? -Math.min(1, Math.max(0, flipProgressExternal)) * 180
-      : 0;
+      if (prefersReducedMotion) {
+        setIsFlipping(true);
+        setActiveSpread(clamped);
+        const t = window.setTimeout(() => setIsFlipping(false), 220);
+        timersRef.current.push(t);
+        return;
+      }
+
+      setIsFlipping(true);
+      const diff = clamped - activeSpread;
+      const stepCount = Math.abs(diff);
+      const staggerMs = 120;
+
+      for (let s = 0; s < stepCount; s++) {
+        const nextSpread = diff > 0 ? activeSpread + s + 1 : activeSpread - s - 1;
+        const leafIdx = diff > 0 ? activeSpread + s : activeSpread - s - 1;
+
+        const tStart = window.setTimeout(() => {
+          setTurningLeaves((prev) => {
+            const copy = new Set(prev);
+            copy.add(leafIdx);
+            return copy;
+          });
+          setActiveSpread(nextSpread);
+        }, s * staggerMs);
+
+        const tEnd = window.setTimeout(() => {
+          setTurningLeaves((prev) => {
+            const copy = new Set(prev);
+            copy.delete(leafIdx);
+            return copy;
+          });
+        }, s * staggerMs + 900);
+
+        timersRef.current.push(tStart, tEnd);
+      }
+
+      const tDone = window.setTimeout(() => {
+        setIsFlipping(false);
+      }, (stepCount - 1) * staggerMs + 920);
+      timersRef.current.push(tDone);
+    },
+    [activeSpread, isFlipping, prefersReducedMotion, totalSpreads]
+  );
+
+  const goToMobilePage = useCallback(
+    (targetPage: number) => {
+      if (isFlipping || sessions.length === 0) return;
+      const clamped = Math.max(0, Math.min(sessions.length - 1, targetPage));
+      if (clamped === mobilePage) return;
+
+      if (prefersReducedMotion) {
+        setIsFlipping(true);
+        setMobilePage(clamped);
+        const t = window.setTimeout(() => setIsFlipping(false), 220);
+        timersRef.current.push(t);
+        return;
+      }
+
+      setIsFlipping(true);
+      setMobileTurning(clamped > mobilePage ? "next" : "prev");
+      const tMid = window.setTimeout(() => {
+        setMobilePage(clamped);
+      }, 450);
+      const tDone = window.setTimeout(() => {
+        setMobileTurning(null);
+        setIsFlipping(false);
+      }, 920);
+      timersRef.current.push(tMid, tDone);
+    },
+    [isFlipping, mobilePage, prefersReducedMotion, sessions.length]
+  );
+
+  const handlePrev = useCallback(() => {
+    if (isMobile) goToMobilePage(mobilePage - 1);
+    else goToSpread(activeSpread - 1);
+  }, [activeSpread, goToMobilePage, goToSpread, isMobile, mobilePage]);
+
+  const handleNext = useCallback(() => {
+    if (isMobile) goToMobilePage(mobilePage + 1);
+    else goToSpread(activeSpread + 1);
+  }, [activeSpread, goToMobilePage, goToSpread, isMobile, mobilePage]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!swipeStartRef.current) return;
+    const dx = e.clientX - swipeStartRef.current.x;
+    const dy = e.clientY - swipeStartRef.current.y;
+    swipeStartRef.current = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
+  const liveAnnouncement = isMobile
+    ? `Session ${mobilePage + 1} of ${sessions.length || 12}`
+    : `Sessions ${activeSpread * 2 + 1} and ${Math.min(
+        sessions.length || 12,
+        activeSpread * 2 + 2
+      )} of ${sessions.length || 12}`;
+
+  const leafTurnClass = lowEndDevice
+    ? "logbook-leaf-turning-lowend"
+    : "logbook-leaf-turning";
 
   return (
     <section
+      data-theme="dark"
       id="scholars-book"
       ref={sectionRef as React.RefObject<HTMLElement>}
-      className="py-24 px-4 sm:px-10 relative z-[30] overflow-hidden"
+      className="py-24 px-4 sm:px-10 relative z-[30] overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto relative z-10">
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono tracking-widest uppercase">
-            Signature Feature • Live Mock Ledger
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono tracking-widest uppercase">
+            Signature Feature • Session Ledger
           </div>
-          <h2 className="chrome-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
+          <h2 className="ink-heading text-[clamp(2rem,4vw,3.35rem)]">
             <span data-reveal-line className="block">
               The Interactive Scholar&apos;s Book
             </span>
           </h2>
-          <div className="overflow-hidden">
-            <p data-reveal-line className="text-sm sm:text-base text-platinum/90 leading-relaxed">
-              Scroll to turn the 3D pages through all 12 verified sessions, or select any spread below.
-            </p>
-          </div>
+          <p data-reveal-line className="text-sm sm:text-base text-platinum/80 leading-relaxed">
+            Tap Next to turn the page, or choose a spread.
+          </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-            {Array.from({ length: totalPairs }).map((_, idx) => (
-              <button
-                type="button"
-                key={idx}
-                onClick={() => setManualPairIndex(idx)}
-                className={`px-3 py-1 rounded-full font-mono text-xs transition-all focus-on-mocha ${
-                  activePair === idx
-                    ? "bg-lavender text-mocha-ink font-medium shadow-lavender-glow"
-                    : "mocha-surface text-platinum/90 hover:text-lavender"
-                }`}
-              >
-                Sessions {idx * 2 + 1}–{idx * 2 + 2}
-              </button>
-            ))}
+          {/* Spread Tabs (horizontally scrollable on <768px) */}
+          <div className="flex items-center md:flex-wrap md:justify-center gap-2 pt-2 overflow-x-auto md:overflow-visible pb-2 px-1">
+            {Array.from({ length: totalSpreads }).map((_, idx) => {
+              const isSelected = isMobile
+                ? Math.floor(mobilePage / 2) === idx
+                : activeSpread === idx;
+              return (
+                <button
+                  type="button"
+                  key={idx}
+                  disabled={isFlipping}
+                  onClick={() => {
+                    if (isMobile) goToMobilePage(idx * 2);
+                    else goToSpread(idx);
+                  }}
+                  className={`flex-shrink-0 min-h-[40px] px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors focus-on-dark disabled:cursor-wait ${
+                    isSelected
+                      ? "bg-ice text-ink-900 font-semibold shadow-depth-card"
+                      : "ink-card-dark text-platinum/90 hover:text-ice"
+                  }`}
+                >
+                  Sessions {idx * 2 + 1}–{idx * 2 + 2}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* CSS-3D Open Book Stage */}
-        <div className="max-w-5xl mx-auto relative">
-          <div className="mocha-surface metallic-border-frame rounded-4xl p-3 sm:p-6 relative shadow-depth-mocha overflow-hidden">
-            {/* Book Spine */}
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute top-4 bottom-4 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-mocha-deep via-mocha-warm/60 to-mocha-deep z-20 border-x border-platinum/25 rounded-sm"
-            />
+        {/* Polite screen-reader announcement */}
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {liveAnnouncement}
+        </div>
 
+        {/* CSS 3D Open Book Stage */}
+        <div
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          style={{ touchAction: "pan-y" }}
+          aria-label="Interactive Scholar's Book 12-session ledger"
+          className="max-w-5xl mx-auto relative focus-on-dark rounded-4xl"
+        >
+          <div className="ink-card-dark rounded-4xl p-3 sm:p-6 relative shadow-depth-card">
+            {/* Desktop & Tablet (>= 768px): Two-page CSS 3D book */}
             <div
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative overflow-hidden rounded-3xl"
-              style={{ perspective: "3000px" }}
+              className="hidden md:block relative w-full min-h-[430px]"
+              style={{ perspective: "1800px" }}
             >
-              {/* Left Static Page */}
-              <div className="platinum-surface metallic-border-frame min-h-[410px]">
-                {leftSession && (
-                  <SessionPageContent session={leftSession} tutorName={tutorDisplay} />
+              {/* Visible Center Spine */}
+              <div
+                aria-hidden="true"
+                className="absolute top-2 bottom-2 left-1/2 -translate-x-1/2 w-5 bg-gradient-to-r from-ink-950 via-ink-700 to-ink-950 z-40 border-x border-platinum/20 rounded-sm pointer-events-none shadow-inner"
+              />
+
+              {/* Base Left Page (Spread 0 left page) */}
+              <div
+                role="group"
+                aria-roledescription="page"
+                aria-label={`Session ${sessions[0]?.sessionNumber || 1} of 12`}
+                className="absolute top-0 bottom-0 left-0 w-1/2 rounded-l-3xl border border-ink-900/15 logbook-leaf-resting overflow-hidden"
+                style={{
+                  transition: prefersReducedMotion ? "opacity 200ms ease" : undefined,
+                }}
+              >
+                {sessions[0] && (
+                  <SessionPageContent session={sessions[0]} tutorName={tutorDisplay} />
                 )}
               </div>
 
-              {/* Right Page + 3D Turning Leaf Overlay on md+ */}
-              <div className="relative min-h-[410px]">
-                <div className="platinum-surface metallic-border-frame h-full min-h-[410px]">
-                  {rightSession && (
-                    <SessionPageContent session={rightSession} tutorName={tutorDisplay} />
-                  )}
-                </div>
+              {/* Base Right Page (Final Spread right page) */}
+              <div
+                role="group"
+                aria-roledescription="page"
+                aria-label={`Session ${
+                  sessions[sessions.length - 1]?.sessionNumber || 12
+                } of 12`}
+                className="absolute top-0 bottom-0 right-0 w-1/2 rounded-r-3xl border border-ink-900/15 logbook-leaf-resting overflow-hidden"
+              >
+                {sessions[sessions.length - 1] && (
+                  <SessionPageContent
+                    session={sessions[sessions.length - 1]}
+                    tutorName={tutorDisplay}
+                  />
+                )}
+              </div>
 
-                {/* CSS-3D Flipping Page Sheet (turns with scroll progress) */}
-                {rightSession && nextLeftSession && turnAngle < -1 && (
+              {/* Cast shadow over underlying right page during flip */}
+              {turningLeaves.size > 0 && !prefersReducedMotion && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 bottom-0 right-0 w-1/2 rounded-r-3xl z-20 bg-gradient-to-r from-ink-950/45 via-ink-950/15 to-transparent logbook-shadow-turning"
+                />
+              )}
+
+              {/* Turnable Paper Leaves (0..4) */}
+              {Array.from({ length: totalLeaves }).map((_, leafIdx) => {
+                const isTurned = leafIdx < activeSpread;
+                const isTurning = turningLeaves.has(leafIdx);
+                const frontSession = sessions[leafIdx * 2 + 1];
+                const backSession = sessions[(leafIdx + 1) * 2];
+
+                const stackZ = isTurning
+                  ? 50
+                  : isTurned
+                    ? 10 + leafIdx
+                    : 20 + (totalLeaves - leafIdx);
+
+                return (
                   <div
-                    aria-hidden="true"
-                    className="hidden md:block absolute inset-y-2 inset-x-0 origin-left pointer-events-none z-30"
+                    key={leafIdx}
                     style={{
+                      position: "absolute",
+                      top: 0,
+                      bottom: 0,
+                      left: "50%",
+                      width: "50%",
+                      transformOrigin: "left center",
                       transformStyle: "preserve-3d",
-                      transform: `rotateY(${turnAngle.toFixed(2)}deg) scale(${(
-                        1 - Math.sin((Math.abs(turnAngle) * Math.PI) / 180) * 0.18
-                      ).toFixed(3)})`,
+                      zIndex: stackZ,
+                      transform: isTurned ? "rotateY(-180deg)" : "rotateY(0deg)",
+                      transition: prefersReducedMotion
+                        ? "opacity 200ms ease"
+                        : "transform 900ms cubic-bezier(0.645, 0.045, 0.355, 1)",
+                      pointerEvents: "none",
                     }}
                   >
-                    {/* Front of turning sheet */}
+                    {/* Subtle paper curl wrapper */}
                     <div
-                      className="absolute inset-0 platinum-surface metallic-border-frame overflow-hidden"
-                      style={{ backfaceVisibility: "hidden" }}
+                      className={`w-full h-full relative ${
+                        isTurning && !prefersReducedMotion ? "logbook-curl-turning" : ""
+                      }`}
+                      style={{ transformStyle: "preserve-3d" }}
                     >
-                      <SessionPageContent session={rightSession} tutorName={tutorDisplay} />
-                    </div>
-                    {/* Back of turning sheet (next left page) */}
-                    <div
-                      className="absolute inset-0 platinum-surface metallic-border-frame overflow-hidden"
-                      style={{
-                        backfaceVisibility: "hidden",
-                        transform: "rotateY(180deg)",
-                      }}
-                    >
-                      <SessionPageContent session={nextLeftSession} tutorName={tutorDisplay} />
+                      {/* FRONT FACE (right-hand page of spread leafIdx) */}
+                      <div
+                        role="group"
+                        aria-roledescription="page"
+                        aria-label={`Session ${frontSession?.sessionNumber ?? leafIdx * 2 + 2} of 12`}
+                        aria-hidden={isTurned}
+                        className={`absolute inset-0 rounded-r-3xl border border-ink-900/15 overflow-hidden ${
+                          isTurning ? leafTurnClass : "logbook-leaf-resting"
+                        }`}
+                        style={{
+                          backfaceVisibility: "hidden",
+                          WebkitBackfaceVisibility: "hidden",
+                          backgroundImage: isTurning
+                            ? "linear-gradient(90deg, rgba(11,20,36,0.18) 0%, rgba(229,228,226,0) 28%, rgba(255,255,255,0.2) 100%)"
+                            : "linear-gradient(90deg, rgba(11,20,36,0.08) 0%, transparent 14%)",
+                        }}
+                      >
+                        {frontSession && (
+                          <SessionPageContent
+                            session={frontSession}
+                            tutorName={tutorDisplay}
+                          />
+                        )}
+                      </div>
+
+                      {/* BACK FACE (left-hand page of spread leafIdx + 1) */}
+                      <div
+                        role="group"
+                        aria-roledescription="page"
+                        aria-label={`Session ${backSession?.sessionNumber ?? (leafIdx + 1) * 2 + 1} of 12`}
+                        aria-hidden={!isTurned}
+                        className={`absolute inset-0 rounded-l-3xl border border-ink-900/15 overflow-hidden ${
+                          isTurning ? leafTurnClass : "logbook-leaf-resting"
+                        }`}
+                        style={{
+                          backfaceVisibility: "hidden",
+                          WebkitBackfaceVisibility: "hidden",
+                          transform: "rotateY(180deg)",
+                          backgroundImage: isTurning
+                            ? "linear-gradient(270deg, rgba(11,20,36,0.18) 0%, rgba(229,228,226,0) 28%, rgba(255,255,255,0.2) 100%)"
+                            : "linear-gradient(270deg, rgba(11,20,36,0.08) 0%, transparent 14%)",
+                        }}
+                      >
+                        {backSession && (
+                          <SessionPageContent
+                            session={backSession}
+                            tutorName={tutorDisplay}
+                          />
+                        )}
+                      </div>
                     </div>
                   </div>
+                );
+              })}
+            </div>
+
+            {/* Phone (< 768px): Single-page notepad mode */}
+            <div
+              className="md:hidden relative min-h-[410px]"
+              style={{ perspective: "1800px" }}
+            >
+              <div
+                role="group"
+                aria-roledescription="page"
+                aria-label={`Session ${mobilePage + 1} of ${sessions.length || 12}`}
+                style={{
+                  transformOrigin: "left center",
+                  transform:
+                    mobileTurning && !prefersReducedMotion
+                      ? mobileTurning === "next"
+                        ? "rotateY(-26deg) skewY(-1.2deg)"
+                        : "rotateY(20deg) skewY(1deg)"
+                      : "rotateY(0deg)",
+                  opacity: mobileTurning && prefersReducedMotion ? 0.35 : 1,
+                  transition: prefersReducedMotion
+                    ? "opacity 200ms ease"
+                    : "transform 450ms cubic-bezier(0.645, 0.045, 0.355, 1)",
+                }}
+                className={`rounded-3xl border border-ink-900/15 min-h-[410px] overflow-hidden ${
+                  mobileTurning ? leafTurnClass : "logbook-leaf-resting"
+                }`}
+              >
+                {sessions[mobilePage] && (
+                  <SessionPageContent
+                    session={sessions[mobilePage]}
+                    tutorName={tutorDisplay}
+                  />
                 )}
               </div>
             </div>
 
             {/* Navigation Controls */}
-            <div className="flex items-center justify-between pt-5 px-2">
+            <div className="flex items-center justify-between pt-5 px-1 sm:px-2 gap-2">
               <button
                 type="button"
-                onClick={() => setManualPairIndex(Math.max(0, activePair - 1))}
-                disabled={activePair === 0}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-platinum/55 text-platinum hover:bg-lavender/15 disabled:opacity-35 disabled:pointer-events-none text-xs font-mono transition-all focus-on-mocha"
+                onClick={handlePrev}
+                disabled={isFlipping || (isMobile ? mobilePage === 0 : activeSpread === 0)}
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-platinum/45 text-platinum hover:bg-ice/15 disabled:opacity-35 disabled:pointer-events-none text-xs font-mono transition-colors focus-on-dark"
               >
-                <ChevronLeft className="w-4 h-4 text-lavender" />
-                <span>Previous Pages</span>
+                <ChevronLeft className="w-4 h-4 text-ice" />
+                <span>Previous</span>
               </button>
 
-              <div className="font-mono text-xs text-platinum/90">
-                Spread <span className="text-lavender font-medium">{activePair + 1}</span> of {totalPairs}
+              <div className="font-mono text-xs text-platinum/90 text-center">
+                {isMobile ? (
+                  <>
+                    Session <span className="text-ice font-semibold">{mobilePage + 1}</span> of{" "}
+                    {sessions.length || 12}
+                  </>
+                ) : (
+                  <>
+                    Spread <span className="text-ice font-semibold">{activeSpread + 1}</span> of{" "}
+                    {totalSpreads}
+                  </>
+                )}
               </div>
 
               <button
                 type="button"
-                onClick={() => setManualPairIndex(Math.min(totalPairs - 1, activePair + 1))}
-                disabled={activePair === totalPairs - 1}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-platinum/55 text-platinum hover:bg-lavender/15 disabled:opacity-35 disabled:pointer-events-none text-xs font-mono transition-all focus-on-mocha"
+                onClick={handleNext}
+                disabled={
+                  isFlipping ||
+                  (isMobile
+                    ? mobilePage >= Math.max(0, sessions.length - 1)
+                    : activeSpread >= totalSpreads - 1)
+                }
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-platinum/45 text-platinum hover:bg-ice/15 disabled:opacity-35 disabled:pointer-events-none text-xs font-mono transition-colors focus-on-dark"
               >
-                <span>Next Pages</span>
-                <ChevronRight className="w-4 h-4 text-lavender" />
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4 text-ice" />
               </button>
             </div>
           </div>

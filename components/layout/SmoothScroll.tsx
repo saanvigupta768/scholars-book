@@ -8,9 +8,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Disable Lenis on touch devices (hover: none or pointer: coarse) and use native scrolling
+    const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reducedMotion.matches || !isDesktopPointer) {
       return;
     }
 
@@ -21,7 +24,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 1.8,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

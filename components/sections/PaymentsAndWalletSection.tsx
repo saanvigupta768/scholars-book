@@ -35,13 +35,13 @@ export function PaymentsAndWalletSection() {
   ];
 
   return (
-    <section className="py-24 px-6 sm:px-12 relative overflow-hidden">
+    <section data-theme="dark" className="py-24 px-6 sm:px-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono tracking-widest uppercase">
             Platform Financial Engine
           </div>
-          <h2 className="chrome-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
+          <h2 className="ink-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
             <span data-reveal-line className="block">
               Transparent Payments &amp; Tutor Wallet
             </span>
@@ -66,8 +66,8 @@ export function PaymentsAndWalletSection() {
                   <span
                     className={`font-mono text-xs font-medium px-2.5 py-0.5 rounded-full ${
                       activeStage === idx
-                        ? "bg-mocha text-platinum"
-                        : "bg-lavender text-mocha-ink"
+                        ? "bg-ink-900 text-platinum"
+                        : "bg-ice text-ink-900"
                     }`}
                   >
                     Step {st.step}
@@ -75,8 +75,8 @@ export function PaymentsAndWalletSection() {
                   <span
                     className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                       activeStage === idx
-                        ? "bg-lavender text-mocha-ink font-medium"
-                        : "bg-platinum/15 text-lavender font-medium"
+                        ? "bg-ice text-ink-900 font-medium"
+                        : "bg-platinum/15 text-ice font-medium"
                     }`}
                   >
                     {st.badge}
@@ -85,7 +85,7 @@ export function PaymentsAndWalletSection() {
 
                 <h4
                   className={`font-display text-lg mb-2 ${
-                    activeStage === idx ? "text-mocha-ink" : "text-platinum"
+                    activeStage === idx ? "text-ink-900" : "text-platinum"
                   }`}
                 >
                   {st.title}
@@ -93,7 +93,7 @@ export function PaymentsAndWalletSection() {
 
                 <p
                   className={`text-xs leading-relaxed ${
-                    activeStage === idx ? "text-mocha-shade" : "text-platinum/85"
+                    activeStage === idx ? "text-ink-700" : "text-platinum/85"
                   }`}
                 >
                   {st.desc}
@@ -102,8 +102,8 @@ export function PaymentsAndWalletSection() {
                 <div
                   className={`mt-4 pt-3 border-t flex items-center justify-between text-[11px] font-mono font-medium ${
                     activeStage === idx
-                      ? "border-mocha/15 text-mocha-ink"
-                      : "border-platinum/20 text-lavender"
+                      ? "border-ink-900/15 text-ink-900"
+                      : "border-platinum/20 text-ice"
                   }`}
                 >
                   <span>{activeStage === idx ? "Active Step" : "Learn More"}</span>
@@ -119,28 +119,28 @@ export function PaymentsAndWalletSection() {
             <Card variant="platinum" padding="lg" className="h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-mocha text-lavender flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-ink-900 text-ice flex items-center justify-center shadow-md">
                     <RotateCcw className="w-6 h-6 stroke-[2.2]" />
                   </div>
-                  <span className="font-mono text-xs font-medium px-3 py-1 rounded-full bg-lavender text-mocha-ink border border-mocha/20">
+                  <span className="font-mono text-xs font-medium px-3 py-1 rounded-full bg-ice text-ink-900 border border-ink-900/20">
                     100% Refundable
                   </span>
                 </div>
 
-                <div className="font-mono text-[11px] uppercase tracking-wider text-mocha-shade font-medium mb-1">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ink-700 font-medium mb-1">
                   Zero Commitment Trial
                 </div>
-                <h3 className="font-display text-2xl text-mocha-ink mb-2">
+                <h3 className="font-display text-2xl text-ink-900 mb-2">
                   Refundable Demo Class Fee
                 </h3>
-                <p className="text-xs sm:text-sm text-mocha-shade leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-4">
                   Families book an initial trial lesson with a nominal booking fee processed securely through the platform. If the parent or student decides not to proceed for any reason, 100% of the deposit is refunded to the original source.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20 text-xs text-mocha-ink font-medium flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-mocha-ink flex-shrink-0" />
-                <span>Full refund guarantee governed under our published Refund &amp; Cancellation terms.</span>
+              <div className="p-3.5 rounded-2xl bg-platinum border border-ink-900/20 text-xs text-ink-900 font-medium flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-ink-900 flex-shrink-0" />
+                <span>Full refund terms governed under our published Refund &amp; Cancellation policy.</span>
               </div>
             </Card>
           </div>
@@ -149,27 +149,27 @@ export function PaymentsAndWalletSection() {
             <Card variant="platinum" padding="lg" className="h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-mocha text-lavender flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-2xl bg-ink-900 text-ice flex items-center justify-center shadow-md">
                     <FileSpreadsheet className="w-6 h-6 stroke-[2.2]" />
                   </div>
-                  <span className="font-mono text-xs font-medium px-3 py-1 rounded-full bg-lavender text-mocha-ink border border-mocha/20">
+                  <span className="font-mono text-xs font-medium px-3 py-1 rounded-full bg-ice text-ink-900 border border-ink-900/20">
                     Optional Add-On (1%)
                   </span>
                 </div>
 
-                <div className="font-mono text-[11px] uppercase tracking-wider text-mocha-shade font-medium mb-1">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-ink-700 font-medium mb-1">
                   Continuous Assessment
                 </div>
-                <h3 className="font-display text-2xl text-mocha-ink mb-2">
+                <h3 className="font-display text-2xl text-ink-900 mb-2">
                   Weekly Test &amp; Diagnostic Reports
                 </h3>
-                <p className="text-xs sm:text-sm text-mocha-shade leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-ink-700 leading-relaxed mb-4">
                   For an optional 1% supplementary platform fee, our academic panel provides structured weekly assessments mapped to CBSE/ICSE formats. Tutors grade the test, and parents receive chapter mastery analytics.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20 text-xs text-mocha-ink font-medium flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-mocha-ink flex-shrink-0" />
+              <div className="p-3.5 rounded-2xl bg-platinum border border-ink-900/20 text-xs text-ink-900 font-medium flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-ink-900 flex-shrink-0" />
                 <span>Includes past board papers, chapter diagnostics, and percentile analysis.</span>
               </div>
             </Card>

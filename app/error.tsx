@@ -16,17 +16,17 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="min-h-screen pt-32 pb-20 px-4 flex items-center justify-center radial-lavender-hero text-center">
+    <div className="min-h-screen pt-32 pb-20 px-4 flex items-center justify-center  text-center">
       <div className="max-w-md w-full space-y-6">
-        <div className="w-16 h-16 rounded-full mocha-surface border border-platinum/40 text-lavender flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full ink-card-dark border border-platinum/40 text-ice flex items-center justify-center mx-auto">
           <AlertCircle className="w-8 h-8 stroke-[2.2]" />
         </div>
 
         <div className="space-y-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-lavender block">
+          <span className="font-mono text-xs uppercase tracking-widest text-ice block">
             System Alert • Runtime Boundary
           </span>
-          <h1 className="chrome-heading text-3xl sm:text-4xl">
+          <h1 className="ink-heading text-3xl sm:text-4xl">
             Unexpected Pause
           </h1>
           <p className="text-sm text-platinum/85 leading-relaxed">

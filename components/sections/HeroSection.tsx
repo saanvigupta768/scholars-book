@@ -1,95 +1,291 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Award } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
 
-export interface HeroSectionProps {
-  heroAnchorRef?: React.RefObject<HTMLDivElement>;
-  posterSlot?: React.ReactNode;
+const BallStudySphere = dynamic(() => import("@/components/hero/BallStudySphere"), {
+  ssr: false,
+  loading: () => (
+    <div
+      aria-hidden="true"
+      className="h-full aspect-square max-w-[90vw] flex items-center justify-center"
+    >
+      <div className="w-44 h-44 sm:w-56 sm:h-56 rounded-full border border-ice/15 bg-ink-800/30 animate-pulse" />
+    </div>
+  ),
+});
+
+// Deterministic pseudo-random vectors so SSR & client hydration match cleanly
+function getLetterVector(index: number) {
+  const seed = Math.sin((index + 1) * 91.73) * 10000;
+  const r1 = seed - Math.floor(seed);
+  const seed2 = Math.sin((index + 1) * 43.19) * 10000;
+  const r2 = seed2 - Math.floor(seed2);
+  const seed3 = Math.sin((index + 1) * 17.53) * 10000;
+  const r3 = seed3 - Math.floor(seed3);
+
+  const angle = r1 * Math.PI * 2;
+  const xVw = Math.cos(angle) * (8 + r2 * 14); // up to ~22vw
+  const yVh = Math.sin(angle) * (5 + r3 * 7); // up to ~12vh
+  const rot = (r2 - 0.5) * 50; // up to +-25deg
+  return { xVw, yVh, rot };
 }
 
-export function HeroSection({ heroAnchorRef, posterSlot }: HeroSectionProps) {
+export function HeroSection() {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const sphereWrapRef = useRef<HTMLDivElement | null>(null);
+  const subcopyRef = useRef<HTMLDivElement | null>(null);
+
+  const [mountSphere, setMountSphere] = useState(false);
+  const [usePoster, setUsePoster] = useState(false);
+
+  const line1 = useMemo(() => "Scholar's".split(""), []);
+  const line2 = useMemo(() => "Book".split(""), []);
+
+  // Lazy mount sphere after first paint; render static poster when prefers-reduced-motion
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setUsePoster(true);
+      return;
+    }
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const id = win.requestIdleCallback(() => setMountSphere(true), { timeout: 140 });
+      return () => win.cancelIdleCallback?.(id);
+    } else {
+      const t = window.setTimeout(() => setMountSphere(true), 40);
+      return () => window.clearTimeout(t);
+    }
+  }, []);
+
+  // GSAP ScrollTrigger scrubbed scatter (NO pin) over first ~70svh
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        const letters = gsap.utils.toArray<HTMLElement>("[data-hero-letter]", heroEl);
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: heroEl,
+            start: "top top",
+            end: "+=70%",
+            scrub: true,
+          },
+        });
+
+        letters.forEach((el, idx) => {
+          const { xVw, yVh, rot } = getLetterVector(idx);
+          tl.to(
+            el,
+            {
+              x: `${xVw.toFixed(2)}vw`,
+              y: `${yVh.toFixed(2)}vh`,
+              rotation: rot,
+              opacity: 0,
+              ease: "none",
+            },
+            0
+          );
+        });
+
+        if (sphereWrapRef.current) {
+          tl.to(
+            sphereWrapRef.current,
+            {
+              scale: 0.85,
+              y: "-8vh",
+              opacity: 0,
+              ease: "none",
+            },
+            0
+          );
+        }
+
+        if (subcopyRef.current) {
+          tl.to(
+            subcopyRef.current,
+            {
+              opacity: 0,
+              y: "-2vh",
+              ease: "none",
+            },
+            0
+          );
+        }
+      }, heroRef);
+
+      return () => ctx.revert();
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      const ctx = gsap.context(() => {
+        gsap.to(heroEl, {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroEl,
+            start: "top top",
+            end: "+=70%",
+            scrub: true,
+          },
+        });
+      }, heroRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={heroRef}
+      data-theme="dark"
       aria-label="Scholar's Book Hero"
-      className="relative min-h-[100svh] w-full flex items-center pt-16 sm:pt-24 pb-10 sm:pb-10 px-4 sm:px-8 overflow-x-clip hero-landscape-section"
+      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center pt-20 pb-8 px-6 sm:px-12 overflow-x-clip"
     >
-      <div className="max-w-[1440px] mx-auto w-full relative z-[10]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-10 items-center hero-landscape-grid">
-          {/* SCULPTURE ANCHOR: Top on portrait mobile/tablet, Right column on desktop & landscape */}
-          <div className="order-1 lg:order-2 lg:col-span-6 w-full flex items-center justify-center">
-            <div
-              ref={heroAnchorRef}
-              data-sculpture-anchor="true"
-              style={{ touchAction: "pan-y" }}
-              className="relative w-full h-[31svh] min-h-[175px] max-h-[340px] sm:h-[40svh] sm:max-h-[420px] lg:h-[68svh] lg:min-h-[460px] lg:max-h-[640px] hero-landscape-anchor flex items-center justify-center"
+      {/* Decorative 3-layer ruled torn-paper arch frame (desktop / tablet / phone) */}
+      <picture
+        style={{
+          maskImage:
+            "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 7%, #000 94%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, #000 7%, #000 94%, transparent 100%)",
+        }}
+        className="pointer-events-none select-none absolute inset-0 z-[5] w-full h-full block"
+      >
+        <source media="(max-width: 767px)" srcSet="/hero-frame-phone.webp" type="image/webp" />
+        <source media="(max-width: 1023px)" srcSet="/hero-frame-tablet.webp" type="image/webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-frame-desktop.webp"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-top"
+        />
+      </picture>
+
+      {/* Soft ink radial scrim behind hero text so texture softens behind copy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 75% 48% at 50% 72%, rgba(20, 34, 60, 0.86) 0%, rgba(20, 34, 60, 0.45) 55%, transparent 100%)",
+        }}
+      />
+
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto flex flex-col items-center text-center">
+        {/* Centred Sphere: perfect 1:1 square, ~40svh phones / ~46svh desktop, max 90vw */}
+        <div
+          ref={sphereWrapRef}
+          style={{ aspectRatio: "1 / 1", touchAction: "pan-y" }}
+          className="relative z-[8] h-[38svh] max-h-[40svh] sm:h-[44svh] sm:max-h-[46svh] max-w-[90vw] aspect-square mb-4 sm:mb-5 flex items-center justify-center"
+        >
+          {usePoster ? (
+            <picture
+              style={{
+                aspectRatio: "1 / 1",
+                maskImage:
+                  "radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 58%, transparent 98%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle closest-side at 50% 50%, #000 0%, #000 58%, transparent 98%)",
+              }}
+              className="h-full w-auto max-w-[90vw] aspect-square flex items-center justify-center"
             >
-              {/* Static WebP poster placeholder / fallback renders cleanly here */}
-              {posterSlot}
-            </div>
-          </div>
+              <source
+                media="(max-width: 640px)"
+                srcSet="/ball-study-poster-600.webp"
+                type="image/webp"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/ball-study-poster-1000.webp"
+                alt="Interactive typography sphere"
+                className="w-full h-full object-cover"
+              />
+            </picture>
+          ) : mountSphere ? (
+            <BallStudySphere onFallbackToPoster={() => setUsePoster(true)} />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="w-44 h-44 sm:w-56 sm:h-56 rounded-full border border-ice/15 bg-ink-800/30"
+            />
+          )}
+        </div>
 
-          {/* TEXT & CTAs: Below sculpture on portrait mobile/tablet, Left column on desktop & landscape */}
-          <div className="order-2 lg:order-1 lg:col-span-6 space-y-2 sm:space-y-5 text-left hero-landscape-copy">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mocha-surface chrome-edge text-lavender text-[11px] font-mono tracking-[0.18em] uppercase">
-              <span>Verified Academic Mentorship · India</span>
-            </div>
-
-            {/* Real <h1>: Name in large Chrome Bevan */}
-            <h1 className="chrome-heading text-[clamp(1.85rem,5.4vw,4.75rem)] leading-[1.03]">
-              Scholar&apos;s Book
-            </h1>
-
-            {/* Headline (smaller than the name) */}
-            <h2 className="font-display text-[clamp(1.1rem,2.3vw,1.95rem)] text-platinum leading-snug text-balance">
-              Verified tutors. Tracked progress. Safe payments.
-            </h2>
-
-            {/* One supporting sentence */}
-            <p className="text-sm sm:text-base text-platinum/85 max-w-xl leading-relaxed">
-              Connect with police- and KYC-verified tutors across CBSE, ICSE, and State boards, tracked session-by-session in a 12-class register.
-            </p>
-
-            {/* Dual Pill CTAs (>= 44px touch targets, full-width on portrait phones) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-              <Link
-                href="/register/student"
-                data-magnetic
-                className="chrome-btn-fill min-h-[46px] px-6 py-3 rounded-full text-xs font-mono tracking-wider uppercase flex items-center justify-center gap-2 focus-on-mocha"
-              >
-                <span>I need a tutor</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/register/tutor"
-                data-magnetic
-                className="chrome-edge min-h-[46px] px-6 py-3 rounded-full text-xs font-mono tracking-wider uppercase text-platinum hover:bg-lavender/10 transition-colors flex items-center justify-center gap-2 focus-on-mocha"
-              >
-                <span>I want to teach</span>
-                <ArrowUpRight className="w-4 h-4 text-lavender" />
-              </Link>
-            </div>
-
-            {/* Single Yellowtail Tagline on the entire site */}
-            <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
-              <p className="font-script text-lavender text-2xl sm:text-3xl tracking-wide">
-                learn · track · trust
-              </p>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono text-platinum/80">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-lavender" />
-                  100% KYC Checked [Demo]
+        {/* Giant App Name: z-[12] above halo */}
+        <h1
+          aria-label="Scholar's Book"
+          className="relative z-[12] font-display font-bold text-platinum tracking-[-0.04em] leading-[0.9] text-[16.5vw] sm:text-[clamp(3.75rem,10.2vw,10.5rem)] select-none"
+        >
+          <span aria-hidden="true" className="inline-flex flex-col sm:flex-row items-center justify-center sm:gap-[0.22em]">
+            <span className="inline-flex">
+              {line1.map((ch, idx) => (
+                <span
+                  key={`l1-${idx}`}
+                  data-hero-letter
+                  className="inline-block will-change-transform"
+                >
+                  {ch}
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-lavender" />
-                  12-Class Register [Demo]
+              ))}
+            </span>
+            <span className="inline-flex">
+              {line2.map((ch, idx) => (
+                <span
+                  key={`l2-${idx}`}
+                  data-hero-letter
+                  className="inline-block will-change-transform"
+                >
+                  {ch}
                 </span>
-              </div>
-            </div>
+              ))}
+            </span>
+          </span>
+        </h1>
+
+        {/* Helper line & Dual CTAs */}
+        <div ref={subcopyRef} className="relative z-[12] mt-4 sm:mt-6 flex flex-col items-center gap-4 sm:gap-5 w-full">
+          <p className="font-sans text-base sm:text-lg text-platinum/80 max-w-md">
+            Find a tutor. Follow their progress.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-md sm:max-w-none">
+            <Link
+              href="/register/student"
+              className="min-h-[46px] px-6 py-3 rounded-full bg-ice text-ink-900 font-semibold text-sm tracking-wide hover:bg-platinum transition-colors inline-flex items-center justify-center gap-2 focus-on-dark"
+            >
+              <span>I need a tutor</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              href="/register/tutor"
+              className="min-h-[46px] px-6 py-3 rounded-full border border-platinum/40 text-platinum font-medium text-sm tracking-wide hover:bg-ice/10 hover:border-ice transition-colors inline-flex items-center justify-center gap-2 focus-on-dark"
+            >
+              <span>I want to teach</span>
+              <ArrowUpRight className="w-4 h-4 text-ice" />
+            </Link>
           </div>
         </div>
       </div>

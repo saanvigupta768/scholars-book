@@ -4,7 +4,7 @@ import React, { forwardRef } from "react";
 import { Loader2 } from "lucide-react";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "lavender" | "platinum" | "secondary" | "outline" | "outline-dark" | "ghost" | "danger";
+  variant?: "ice" | "lavender" | "platinum" | "secondary" | "outline" | "outline-dark" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
@@ -15,7 +15,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       className = "",
-      variant = "lavender",
+      variant = "ice",
       size = "md",
       isLoading = false,
       leftIcon,
@@ -27,25 +27,29 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const sizeClasses = {
-      sm: "px-4 py-2 min-h-[40px] text-xs font-mono tracking-wider",
-      md: "px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-mono tracking-wider",
-      lg: "px-7 py-3.5 min-h-[48px] text-sm sm:text-base font-mono tracking-wider",
+      sm: "px-4 py-2 min-h-[40px] text-xs font-medium tracking-wide",
+      md: "px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-medium tracking-wide",
+      lg: "px-7 py-3.5 min-h-[48px] text-sm sm:text-base font-medium tracking-wide",
     };
 
+    const iceClasses =
+      "bg-ice text-ink-900 font-semibold hover:bg-platinum rounded-full shadow-depth-card active:scale-[0.98] transition-all focus-on-dark";
+
     const variantClasses = {
-      lavender: "chrome-btn-fill rounded-full focus-on-mocha",
+      ice: iceClasses,
+      lavender: iceClasses,
       platinum:
-        "bg-gradient-to-b from-platinum-highlight to-platinum text-mocha-ink border border-white/80 rounded-full font-bold shadow-depth-card hover:-translate-y-0.5 active:scale-[0.98] transition-all focus-on-platinum",
+        "bg-platinum text-ink-900 border border-platinum rounded-full font-semibold shadow-depth-card hover:bg-ice active:scale-[0.98] transition-all focus-on-light",
       secondary:
-        "mocha-surface border border-platinum/40 text-platinum hover:border-lavender hover:bg-mocha-warm/40 rounded-full font-medium active:scale-[0.98] transition-all focus-on-mocha",
+        "bg-ink-800 border border-ice/25 text-platinum hover:border-ice hover:bg-ink-700 rounded-full font-medium active:scale-[0.98] transition-all focus-on-dark",
       outline:
-        "chrome-edge text-platinum hover:bg-lavender/15 rounded-full font-medium active:scale-[0.98] transition-all focus-on-mocha",
+        "border border-platinum/40 text-platinum hover:bg-ice/10 hover:border-ice rounded-full font-medium active:scale-[0.98] transition-all focus-on-dark",
       "outline-dark":
-        "border border-mocha-ink/40 text-mocha-ink bg-platinum-highlight/60 hover:bg-lavender/70 hover:border-mocha-ink rounded-full font-semibold active:scale-[0.98] transition-all focus-on-platinum",
+        "border border-ink-900/35 text-ink-900 bg-platinum hover:bg-ice/40 hover:border-ink-900 rounded-full font-semibold active:scale-[0.98] transition-all focus-on-light",
       ghost:
-        "text-mocha-ink/80 hover:text-mocha-ink hover:bg-mocha-ink/10 rounded-full font-medium active:scale-[0.98] transition-all focus-on-platinum",
+        "text-ink-900/80 hover:text-ink-900 hover:bg-ink-900/10 rounded-full font-medium active:scale-[0.98] transition-all focus-on-light",
       danger:
-        "bg-mocha-deep border border-platinum/45 text-lavender hover:bg-mocha-ink rounded-full font-semibold active:scale-[0.98] transition-all focus-on-mocha",
+        "bg-ink-950 border border-platinum/40 text-ice hover:bg-ink-800 rounded-full font-semibold active:scale-[0.98] transition-all focus-on-dark",
     };
 
     return (

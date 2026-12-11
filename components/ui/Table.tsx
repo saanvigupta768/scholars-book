@@ -6,7 +6,7 @@ export function Table({
   ...props
 }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-3xl border border-mocha/20 bg-platinum-highlight/70">
+    <div className="w-full overflow-x-auto rounded-3xl border border-ink-900/20 bg-platinum/70">
       <table className={`w-full text-left text-sm ${className}`} {...props}>
         {children}
       </table>
@@ -21,7 +21,7 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={`bg-lavender/55 text-mocha-ink font-mono text-xs uppercase tracking-wider border-b border-mocha/20 ${className}`}
+      className={`bg-ice/55 text-ink-900 font-mono text-xs uppercase tracking-wider border-b border-ink-900/20 ${className}`}
       {...props}
     >
       {children}
@@ -48,7 +48,7 @@ export function TableRow({
 }: React.HTMLAttributes<HTMLTableRowElement>) {
   return (
     <tr
-      className={`hover:bg-lavender/35 transition-colors ${className}`}
+      className={`hover:bg-ice/35 transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -74,7 +74,7 @@ export function TableCell({
   ...props
 }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className={`px-4 py-3 text-mocha-ink ${className}`} {...props}>
+    <td className={`px-4 py-3 text-ink-900 ${className}`} {...props}>
       {children}
     </td>
   );

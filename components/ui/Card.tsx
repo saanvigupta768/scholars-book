@@ -30,9 +30,9 @@ export function Card({
   };
 
   const variantClasses = {
-    platinum: "platinum-surface metallic-border-frame",
-    glass: "platinum-glass metallic-border-frame",
-    mocha: "mocha-surface metallic-border-frame",
+    platinum: "platinum-surface border border-ink-900/10 shadow-depth-card",
+    glass: "ink-card-dark text-platinum",
+    mocha: "ink-card-dark text-platinum",
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {

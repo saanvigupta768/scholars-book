@@ -15,21 +15,23 @@ Phase 1 delivers the complete **Frontend Architecture, Procedural 3D Storytellin
 - **Mock Registry (`MOCKS.md`):** Every mock is annotated with `// MOCK:` and documented in `MOCKS.md`.
 - **Zero Sensitive Data in Web Storage:** No passwords, full Aadhaar, PAN, or bank credentials are ever stored in `localStorage` or `sessionStorage`. All mock sessions run in memory with a dev-only role switcher (`student` | `tutor` | `admin`).
 - **DPDP Act 2023 & Minor Protection:** Explicit parental consent frameworks for minor learners and data masking (`XXXX-XXXX-1234`).
+- **Demo Mode (`NEXT_PUBLIC_DEMO_MODE`):** Unset/`false` by default. Setting `NEXT_PUBLIC_DEMO_MODE=true` enables the bottom-left `"Demo roles"` switcher and unobtrusive footer notice in production builds, adds `noindex, nofollow` metadata, sets `X-Robots-Tag: noindex, nofollow` headers on all routes, and serves `Disallow: /` from `/robots.txt`.
 
 ---
 
 ## 2. Tech Stack
 
 - **Framework:** Next.js 14 (App Router) + TypeScript (strict mode)
-- **Styling & Tokens:** Tailwind CSS with custom dark luxury tokens:
-  - Deep Charcoal background (`#0B0B0C` to `#151413`)
-  - Warm Gold accents & bloom (`#D9A441`, `#F2C879`)
-  - Soft Cream readable surfaces (`#F1ECE4`) with 24–32px rounded corners
-  - Stone textures (`#1E1D1B`)
-- **3D Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei` (100% procedural geometry and shaders; zero heavy 3D asset downloads)
-- **Smooth Animation:** Lenis Smooth Scroll, GSAP, Framer Motion
+- **Styling & Tokens:** Tailwind CSS with Ink & Ice design tokens (`#0B1424`..`#243A5E`, `#7A9CCB` steel, `#C9D9F0` ice, `#E5E4E2` platinum)
+- **Hero Artwork:** Registered ThreeUI `<TextPathStudies variant="ball-study" />` (`src/shaders/text-path-studies/`)
+- **Smooth Animation:** Lenis Smooth Scroll (desktop pointer only), GSAP + ScrollTrigger, Framer Motion
 - **Form Validation:** React Hook Form + Zod (reusable server/client schemas in `/lib/schemas`)
 - **Icons:** `lucide-react`
+
+### ThreeUI `ball-study` Next.js Compatibility Notes
+- **Vite `?raw` imports:** `src/shaders/text-path-studies/TextPathStudies.tsx` and `sources/text-on-a-path.html` are kept unmodified from the registered bundle. `next.config.mjs` adds a webpack rule (`resourceQuery: /raw/`, `type: "asset/source"`) and `types/raw-html.d.ts` declares `*.html?raw` for TypeScript.
+- **Placeholder second source:** `TextPathStudies.tsx` imports `./sources/text-on-a-path-ii.html?raw` at the top; because `ball-study` uses `text-on-a-path.html`, a minimal placeholder HTML file is placed at `src/shaders/text-path-studies/sources/text-on-a-path-ii.html` instead of modifying `TextPathStudies.tsx`.
+- **Scoped CSS:** `src/shaders/threeui.css` is scoped strictly to `.text-path-study`, `.text-path-study--light`, and `.text-path-study-frame` (omitting unrelated study classes and the unbundled `./fonts/fragment-mono.woff2` `@font-face` rule) so it cannot clash with global styles or trigger font 404s.
 
 ---
 

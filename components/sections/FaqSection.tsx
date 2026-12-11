@@ -14,7 +14,7 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
   const faqs = [
     {
       q: "How does the refundable demo class fee work?",
-      a: "When you book a demo session, your fee is processed securely through the platform. If you decide not to proceed with the tutor after the demo, 100% of the fee is refunded to your original payment method. If you proceed, the demo fee is credited toward your first 12-class enrollment.",
+      a: "When you book a demo session, your fee is processed securely through the platform. If you decide not to proceed with the tutor after the demo, the fee is refunded to your original payment method. If you proceed, the demo fee is credited toward your first 12-class enrollment.",
     },
     {
       q: "What background checks do tutors undergo before visiting our home?",
@@ -39,14 +39,14 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
   ];
 
   return (
-    <section id="faq" className="py-24 px-6 sm:px-12 relative overflow-hidden">
+    <section data-theme="dark" id="faq" className="py-24 px-6 sm:px-12 relative overflow-hidden">
       <div className="max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono tracking-widest uppercase">
-            <HelpCircle className="w-3.5 h-3.5 text-lavender" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono tracking-widest uppercase">
+            <HelpCircle className="w-3.5 h-3.5 text-ice" />
             Clear Answers
           </div>
-          <h2 className="chrome-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
+          <h2 className="ink-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
             <span data-reveal-line className="block">
               Frequently Asked Questions
             </span>
@@ -65,12 +65,12 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
               <div
                 key={idx}
                 data-reveal-card
-                className="mocha-surface metallic-border-frame overflow-hidden transition-all duration-300"
+                className="ink-card-dark border border-ink-900/10 overflow-hidden transition-all duration-300"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-lavender/10 transition-colors focus-on-mocha"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-ice/10 transition-colors focus-on-dark"
                   aria-expanded={isOpen}
                 >
                   <span className="font-display text-platinum text-base sm:text-lg">
@@ -78,7 +78,7 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full border border-platinum/50 flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 bg-lavender text-mocha-ink" : "text-lavender"
+                      isOpen ? "rotate-180 bg-ice text-ink-900" : "text-ice"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -98,12 +98,12 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
         {/* Final Monumental CTA where Liquid Chrome returns to center, large */}
         <div
           ref={finalCtaRef}
-          className="mt-24 py-16 px-6 sm:px-10 rounded-5xl mocha-surface metallic-border-frame text-center space-y-6 relative overflow-hidden"
+          className="mt-24 py-16 px-6 sm:px-10 rounded-5xl ink-card-dark border border-ink-900/10 text-center space-y-6 relative overflow-hidden"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono tracking-widest uppercase">
             Begin Today
           </div>
-          <h3 className="chrome-heading text-[clamp(2rem,4.5vw,3.75rem)] overflow-hidden">
+          <h3 className="ink-heading text-[clamp(2rem,4.5vw,3.75rem)] overflow-hidden">
             <span data-reveal-line className="block">
               Open Your First Chapter
             </span>
@@ -114,21 +114,21 @@ export function FaqSection({ finalCtaRef }: FaqSectionProps) {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
             <Link
               href="/register/student"
-              className="metallic-cta-btn px-7 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase flex items-center gap-2 focus-on-mocha"
+              className="metallic-cta-btn px-7 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase flex items-center gap-2 focus-on-dark"
             >
               <span>I need a tutor</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/register/tutor"
-              className="px-7 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase border border-platinum/80 text-platinum hover:bg-lavender/15 transition-all flex items-center gap-2 focus-on-mocha"
+              className="px-7 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase border border-platinum/80 text-platinum hover:bg-ice/15 transition-all flex items-center gap-2 focus-on-dark"
             >
               <span>I want to teach</span>
-              <ArrowUpRight className="w-4 h-4 text-lavender" />
+              <ArrowUpRight className="w-4 h-4 text-ice" />
             </Link>
             <Link
               href="/grievance"
-              className="px-5 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase text-lavender hover:underline focus-on-mocha"
+              className="px-5 py-3.5 rounded-full text-xs font-mono tracking-wider uppercase text-ice hover:underline focus-on-dark"
             >
               Grievance Desk
             </Link>

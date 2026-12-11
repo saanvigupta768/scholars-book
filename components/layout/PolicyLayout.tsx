@@ -26,10 +26,10 @@ export function PolicyLayout({
   return (
     <div className="min-h-screen pt-28 pb-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-8">
       {/* Statutory Draft Disclaimer Notice */}
-      <div className="p-4 rounded-3xl mocha-surface text-platinum text-xs flex items-center gap-3">
-        <ShieldAlert className="w-5 h-5 text-lavender flex-shrink-0" />
+      <div className="p-4 rounded-3xl ink-card-dark text-platinum text-xs flex items-center gap-3">
+        <ShieldAlert className="w-5 h-5 text-ice flex-shrink-0" />
         <div>
-          <strong className="uppercase font-mono tracking-wider text-lavender">
+          <strong className="uppercase font-mono tracking-wider text-ice">
             DRAFT — TO BE REVIEWED BY A QUALIFIED LAWYER BEFORE LAUNCH.
           </strong>
           <p className="text-platinum/85 mt-0.5">
@@ -40,14 +40,14 @@ export function PolicyLayout({
 
       {/* Header */}
       <div className="space-y-2 border-b border-platinum/25 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono uppercase tracking-widest">
-          <BookOpen className="w-3.5 h-3.5 text-lavender" /> Statutory Compliance &amp; Governance
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono uppercase tracking-widest">
+          <BookOpen className="w-3.5 h-3.5 text-ice" /> Statutory Compliance &amp; Governance
         </div>
         <h1 className="headline-chunky text-3xl sm:text-4xl lg:text-5xl text-platinum">
           {title}
         </h1>
         <p className="text-sm text-platinum/90">
-          {subtitle} • <span className="font-mono text-lavender">Effective: {lastUpdated}</span>
+          {subtitle} • <span className="font-mono text-ice">Effective: {lastUpdated}</span>
         </p>
       </div>
 
@@ -55,7 +55,7 @@ export function PolicyLayout({
         {/* Sticky Table of Contents Sidebar */}
         <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
           <Card variant="mocha" padding="md">
-            <span className="font-mono text-xs uppercase tracking-wider text-lavender font-medium block mb-3">
+            <span className="font-mono text-xs uppercase tracking-wider text-ice font-medium block mb-3">
               Table of Contents
             </span>
             <nav className="space-y-1.5 text-xs">
@@ -63,7 +63,7 @@ export function PolicyLayout({
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="block p-2 rounded-xl text-platinum/90 hover:text-lavender hover:bg-lavender/10 transition-colors font-mono focus-on-mocha"
+                  className="block p-2 rounded-xl text-platinum/90 hover:text-ice hover:bg-ice/10 transition-colors font-mono focus-on-dark"
                 >
                   {item.title}
                 </a>
@@ -71,8 +71,8 @@ export function PolicyLayout({
             </nav>
           </Card>
 
-          <div className="p-5 rounded-3xl mocha-surface text-xs text-platinum/85 space-y-2">
-            <span className="font-mono text-[10px] uppercase text-lavender font-medium block">
+          <div className="p-5 rounded-3xl ink-card-dark text-xs text-platinum/85 space-y-2">
+            <span className="font-mono text-[10px] uppercase text-ice font-medium block">
               Grievance Officer (Placeholder):
             </span>
             <p>
@@ -82,7 +82,7 @@ export function PolicyLayout({
             </p>
             <Link
               href="/grievance"
-              className="text-lavender hover:underline font-mono text-[11px] block pt-1 focus-on-mocha"
+              className="text-ice hover:underline font-mono text-[11px] block pt-1 focus-on-dark"
             >
               File Official Redressal Form →
             </Link>
@@ -91,7 +91,7 @@ export function PolicyLayout({
 
         {/* Policy Content Card */}
         <div className="lg:col-span-8">
-          <Card variant="platinum" padding="lg" tilt={false} className="space-y-8 text-mocha-ink">
+          <Card variant="platinum" padding="lg" tilt={false} className="space-y-8 text-ink-900">
             {children}
           </Card>
         </div>

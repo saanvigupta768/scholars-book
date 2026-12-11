@@ -194,51 +194,51 @@ export default function StudentRegistrationWizard() {
 
   if (registeredStudentId) {
     return (
-      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center radial-lavender-hero">
+      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center ">
         <div className="max-w-xl w-full">
           <Card variant="platinum" padding="lg" className="text-center space-y-6">
-            <div className="w-16 h-16 rounded-full bg-lavender text-mocha-ink border border-mocha/20 flex items-center justify-center mx-auto shadow-depth-card">
-              <CheckCircle2 className="w-9 h-9 text-mocha-ink stroke-[2.2]" />
+            <div className="w-16 h-16 rounded-full bg-ice text-ink-900 border border-ink-900/20 flex items-center justify-center mx-auto shadow-depth-card">
+              <CheckCircle2 className="w-9 h-9 text-ink-900 stroke-[2.2]" />
             </div>
 
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-lavender text-mocha-ink font-medium border border-mocha/15">
+              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-ice text-ink-900 font-medium border border-ink-900/15">
                 Registration Successful • Demo Class Scheduled
               </span>
-              <h2 className="font-display text-3xl text-mocha-ink mt-3 mb-1">
+              <h2 className="font-display text-3xl text-ink-900 mt-3 mb-1">
                 Welcome to Scholar&apos;s Book
               </h2>
-              <p className="text-xs sm:text-sm text-mocha-shade max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-ink-700 max-w-md mx-auto">
                 Your parent requisition has been registered. You have been assigned a demo Student ID.
               </p>
             </div>
 
-            <div className="p-5 rounded-3xl bg-platinum-highlight border border-mocha/20 text-center space-y-2">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-mocha-shade">
-                Generated Student ID [Demo]:
+            <div className="p-5 rounded-3xl bg-platinum border border-ink-900/20 text-center space-y-2">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-ink-700">
+                Generated Student ID:
               </span>
               <div className="flex items-center justify-center gap-3">
-                <span className="font-mono text-2xl sm:text-3xl font-medium text-mocha-ink tracking-wider">
+                <span className="font-mono text-2xl sm:text-3xl font-medium text-ink-900 tracking-wider">
                   {registeredStudentId}
                 </span>
                 <button
                   type="button"
                   onClick={copyToClipboard}
-                  className="p-2 rounded-xl hover:bg-lavender/50 transition-colors text-mocha-ink focus-on-platinum"
+                  className="p-2 rounded-xl hover:bg-ice/50 transition-colors text-ink-900 focus-on-light"
                   title="Copy Student ID"
                 >
-                  {copiedId ? <Check className="w-4 h-4 text-mocha-ink" /> : <Copy className="w-4 h-4" />}
+                  {copiedId ? <Check className="w-4 h-4 text-ink-900" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-mocha-shade font-mono">
+              <p className="text-[11px] text-ink-700 font-mono">
                 Isolated generation via <code>generateStudentID()</code>
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-lavender/65 border border-mocha/20 text-xs text-mocha-ink text-left flex items-start gap-3">
-              <RotateCcw className="w-5 h-5 text-mocha-ink flex-shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-ice/65 border border-ink-900/20 text-xs text-ink-900 text-left flex items-start gap-3">
+              <RotateCcw className="w-5 h-5 text-ink-900 flex-shrink-0 mt-0.5" />
               <div>
-                <strong>Trial Class Safeguard:</strong> Your demo class has been booked with a verified mentor. The ₹199 [Demo] trial booking fee is handled through secure payments and remains 100% refundable if you do not proceed.
+                <strong>Trial Class Safeguard:</strong> Your demo class has been booked with a verified mentor. The ₹199 trial booking fee is handled through secure payments and remains 100% refundable if you do not proceed.
               </div>
             </div>
 
@@ -260,13 +260,13 @@ export default function StudentRegistrationWizard() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-16 px-4 radial-lavender-hero">
+    <div className="min-h-screen pt-28 pb-16 px-4 ">
       <div className="max-w-3xl mx-auto space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono uppercase tracking-widest">
-            <GraduationCap className="w-3.5 h-3.5 text-lavender" /> Parent Enrolment Wizard
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono uppercase tracking-widest">
+            <GraduationCap className="w-3.5 h-3.5 text-ice" /> Parent Enrolment Wizard
           </div>
-          <h1 className="chrome-heading text-3xl sm:text-4xl">
+          <h1 className="ink-heading text-3xl sm:text-4xl">
             Find an Accredited Tutor
           </h1>
           <p className="text-xs sm:text-sm text-platinum/85">
@@ -283,7 +283,7 @@ export default function StudentRegistrationWizard() {
         </Card>
 
         {draftSavedNotice && (
-          <div className="p-3 rounded-2xl mocha-surface text-lavender text-xs font-mono text-center">
+          <div className="p-3 rounded-2xl ink-card-dark text-ice text-xs font-mono text-center">
             ✓ Registration draft saved in memory (no browser storage used).
           </div>
         )}
@@ -291,11 +291,11 @@ export default function StudentRegistrationWizard() {
         <Card variant="platinum" padding="lg" tilt={false}>
           {currentStep === 0 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 1: Parent &amp; Student Information
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Under the DPDP Act 2023, data processing of a minor requires explicit parental consent.
                 </p>
               </div>
@@ -320,9 +320,9 @@ export default function StudentRegistrationWizard() {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20 text-xs">
-                <span className="font-medium text-mocha-ink">Is this number active on WhatsApp?</span>
-                <label className="flex items-center gap-2 cursor-pointer font-mono text-mocha-ink font-medium">
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-platinum border border-ink-900/20 text-xs">
+                <span className="font-medium text-ink-900">Is this number active on WhatsApp?</span>
+                <label className="flex items-center gap-2 cursor-pointer font-mono text-ink-900 font-medium">
                   <input
                     type="checkbox"
                     checked={formData.whatsappSameAsPhone}
@@ -392,7 +392,7 @@ export default function StudentRegistrationWizard() {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-mono tracking-wider uppercase font-medium text-mocha-ink">
+                <label className="block text-xs font-mono tracking-wider uppercase font-medium text-ink-900">
                   Subjects Required (Select one or more):
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -403,10 +403,10 @@ export default function StudentRegistrationWizard() {
                         type="button"
                         key={sub}
                         onClick={() => toggleSubject(sub)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all focus-on-platinum ${
+                        className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all focus-on-light ${
                           isSelected
-                            ? "bg-mocha text-platinum font-medium shadow-sm"
-                            : "bg-platinum-highlight border border-mocha/25 text-mocha-ink hover:bg-lavender/60"
+                            ? "bg-ink-900 text-platinum font-medium shadow-sm"
+                            : "bg-platinum border border-ink-900/25 text-ink-900 hover:bg-ice/60"
                         }`}
                       >
                         {isSelected ? `✓ ${sub}` : `+ ${sub}`}
@@ -414,7 +414,7 @@ export default function StudentRegistrationWizard() {
                     );
                   })}
                 </div>
-                {errors.subjects && <p className="text-xs text-mocha-ink font-mono underline">{errors.subjects}</p>}
+                {errors.subjects && <p className="text-xs text-ink-900 font-mono underline">{errors.subjects}</p>}
               </div>
 
               <div className="space-y-3 pt-2">
@@ -435,7 +435,7 @@ export default function StudentRegistrationWizard() {
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-lavender/65 border border-mocha/25 space-y-2">
+              <div className="p-4 rounded-2xl bg-ice/65 border border-ink-900/25 space-y-2">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -443,12 +443,12 @@ export default function StudentRegistrationWizard() {
                     onChange={(e) => setFormData({ ...formData, parentMinorConsent: e.target.checked })}
                     className="mt-1 rounded accent-mocha w-4 h-4 flex-shrink-0"
                   />
-                  <span className="text-xs text-mocha-ink leading-relaxed">
+                  <span className="text-xs text-ink-900 leading-relaxed">
                     <strong>Statutory DPDP Consent:</strong> I, as the parent or lawful guardian of the minor student, hereby grant explicit consent to Scholar&apos;s Book to process academic profile and address parameters solely for tutor matching and syllabus tracking.
                   </span>
                 </label>
                 {errors.parentMinorConsent && (
-                  <p className="text-xs text-mocha-ink font-mono underline">{errors.parentMinorConsent}</p>
+                  <p className="text-xs text-ink-900 font-mono underline">{errors.parentMinorConsent}</p>
                 )}
               </div>
             </div>
@@ -456,17 +456,17 @@ export default function StudentRegistrationWizard() {
 
           {currentStep === 1 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 2: Tuition Requirements &amp; Budget
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Specify teaching modes, budget boundaries, and tutor preferences.
                 </p>
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-mono tracking-wider uppercase font-medium text-mocha-ink">
+                <label className="block text-xs font-mono tracking-wider uppercase font-medium text-ink-900">
                   Preferred Mode of Tuition (Select all that apply):
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -478,45 +478,45 @@ export default function StudentRegistrationWizard() {
                         onClick={() => toggleMode(mode.id)}
                         className={`cursor-pointer p-3.5 rounded-2xl border transition-all ${
                           isSelected
-                            ? "bg-lavender/75 border-mocha-ink shadow-sm"
-                            : "bg-platinum-highlight/70 border-mocha/20 hover:bg-platinum-highlight"
+                            ? "bg-ice/75 border-ink-900 shadow-sm"
+                            : "bg-platinum/70 border-ink-900/20 hover:bg-platinum"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-display text-sm text-mocha-ink">
+                          <span className="font-display text-sm text-ink-900">
                             {mode.label}
                           </span>
                           <span
                             className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] ${
                               isSelected
-                                ? "bg-mocha text-platinum border-mocha font-bold"
-                                : "border-mocha/35"
+                                ? "bg-ink-900 text-platinum border-ink-900 font-bold"
+                                : "border-ink-900/35"
                             }`}
                           >
                             {isSelected && "✓"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-mocha-shade leading-tight">{mode.desc}</p>
+                        <p className="text-[11px] text-ink-700 leading-tight">{mode.desc}</p>
                       </div>
                     );
                   })}
                 </div>
-                {errors.modes && <p className="text-xs text-mocha-ink font-mono underline">{errors.modes}</p>}
+                {errors.modes && <p className="text-xs text-ink-900 font-mono underline">{errors.modes}</p>}
               </div>
 
-              <div className="p-4 rounded-2xl bg-platinum-highlight border border-mocha/20 space-y-3">
+              <div className="p-4 rounded-2xl bg-platinum border border-ink-900/20 space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-mono tracking-wider uppercase font-medium text-mocha-ink">
+                  <label className="text-xs font-mono tracking-wider uppercase font-medium text-ink-900">
                     Budget Min – Max Range
                   </label>
                   <div className="flex gap-2 text-xs font-mono">
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, budgetType: "per_hour" })}
-                      className={`px-3 py-1 rounded-full focus-on-platinum ${
+                      className={`px-3 py-1 rounded-full focus-on-light ${
                         formData.budgetType === "per_hour"
-                          ? "bg-mocha text-platinum font-medium"
-                          : "text-mocha-shade"
+                          ? "bg-ink-900 text-platinum font-medium"
+                          : "text-ink-700"
                       }`}
                     >
                       Per Hour
@@ -524,10 +524,10 @@ export default function StudentRegistrationWizard() {
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, budgetType: "per_month" })}
-                      className={`px-3 py-1 rounded-full focus-on-platinum ${
+                      className={`px-3 py-1 rounded-full focus-on-light ${
                         formData.budgetType === "per_month"
-                          ? "bg-mocha text-platinum font-medium"
-                          : "text-mocha-shade"
+                          ? "bg-ink-900 text-platinum font-medium"
+                          : "text-ink-700"
                       }`}
                     >
                       Per Month
@@ -587,11 +587,11 @@ export default function StudentRegistrationWizard() {
 
           {currentStep === 2 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 3: Refundable Demo Class Booking
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Initial evaluation demo class is conducted in Online Mode to assess pedagogical compatibility.
                 </p>
               </div>
@@ -616,36 +616,36 @@ export default function StudentRegistrationWizard() {
                 />
               </div>
 
-              <div className="p-6 rounded-3xl mocha-surface text-platinum space-y-4">
+              <div className="p-6 rounded-3xl ink-card-dark text-platinum space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-platinum/20">
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-lavender" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-lavender font-medium">
+                    <Lock className="w-4 h-4 text-ice" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-ice font-medium">
                       Payment Integration Pending (Phase 2)
                     </span>
                   </div>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-mono font-medium">
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-mono font-medium">
                     Mock Screen
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Refundable Trial Demo Booking Fee [Demo]:</span>
-                    <span className="font-display text-xl text-lavender">₹199</span>
+                    <span className="text-sm font-medium">Refundable Trial Demo Booking Fee:</span>
+                    <span className="font-display text-xl text-ice">₹199</span>
                   </div>
                   <p className="text-xs text-platinum/85 leading-relaxed">
                     Payments are processed securely through the platform. This deposit is <strong>100% refundable</strong> to your original payment method if you decide not to proceed with the matched tutor, or will be adjusted against your first 12-session Scholar&apos;s Book cycle.
                   </p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-mocha-deep/70 border border-platinum/25 text-xs text-platinum/90 flex items-center gap-2 font-mono">
-                  <Sparkles className="w-4 h-4 text-lavender flex-shrink-0" />
+                <div className="p-3 rounded-2xl bg-ink-950/70 border border-platinum/25 text-xs text-platinum/90 flex items-center gap-2 font-mono">
+                  <Sparkles className="w-4 h-4 text-ice flex-shrink-0" />
                   <span>Clicking &ldquo;Confirm &amp; Generate Student ID&rdquo; simulates successful booking in Phase 1 mock mode.</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20">
+              <div className="p-3.5 rounded-2xl bg-platinum border border-ink-900/20">
                 <label className="flex items-center gap-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -653,15 +653,15 @@ export default function StudentRegistrationWizard() {
                     onChange={(e) => setFormData({ ...formData, agreeRefundableDemoFee: e.target.checked })}
                     className="rounded accent-mocha w-4 h-4"
                   />
-                  <span className="text-xs text-mocha-ink font-medium">
-                    I acknowledge that the trial demo booking fee of ₹199 [Demo] is handled via secure payments and is 100% refundable upon request.
+                  <span className="text-xs text-ink-900 font-medium">
+                    I acknowledge that the trial demo booking fee of ₹199 is handled via secure payments and is 100% refundable upon request.
                   </span>
                 </label>
               </div>
             </div>
           )}
 
-          <div className="pt-6 border-t border-mocha/15 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+          <div className="pt-6 border-t border-ink-900/15 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
             <div className="flex items-center gap-3 w-full sm:w-auto">
               {currentStep > 0 && (
                 <Button

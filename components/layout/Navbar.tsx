@@ -1,232 +1,379 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Sparkles, Menu, X, ArrowUpRight, GraduationCap, UserCheck, Shield } from "lucide-react";
-import { useMockSession } from "@/lib/context/MockSessionContext";
+import { BookOpen, Menu, X, ArrowUpRight } from "lucide-react";
+
+const MENU_LINKS = [
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Tutor matching", href: "/#smart-matching" },
+  { label: "The logbook", href: "/#scholars-book" },
+  { label: "Trust & safety", href: "/#trust-safety" },
+  { label: "For tutors", href: "/#for-tutors" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+const POLICY_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Refunds", href: "/refund-cancellation" },
+  { label: "Conduct", href: "/code-of-conduct" },
+];
 
 export function Navbar() {
   const pathname = usePathname();
-  const { role } = useMockSession();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuState, setMenuState] = useState<"closed" | "open" | "closing">("closed");
+  const [overLightSection, setOverLightSection] = useState(false);
+  const [lowEndFallback, setLowEndFallback] = useState(false);
 
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const navBarRef = useRef<HTMLElement | null>(null);
+  const wasMenuOpenRef = useRef(false);
+
+  const isMenuMounted = menuState !== "closed";
+  const isMenuOpen = menuState === "open";
+
+  // Detect low-end device for liquid-glass solid fallback
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const mem = nav.deviceMemory;
+    const cores = navigator.hardwareConcurrency;
+    const smallScreen = window.innerWidth < 768;
+    const isLowEnd =
+      (typeof mem === "number" && mem <= 2) ||
+      (typeof cores === "number" && cores <= 4 && smallScreen);
+    setLowEndFallback(isLowEnd);
   }, []);
 
+  // Switch between dark and light glass when navbar overlaps [data-theme="light"] sections
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    const lightSections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-theme="light"]')
+    );
+    if (lightSections.length === 0) {
+      setOverLightSection(false);
+      return;
+    }
+
+    const activeLight = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) activeLight.add(entry.target);
+          else activeLight.delete(entry.target);
+        }
+        setOverLightSection(activeLight.size > 0);
+      },
+      {
+        rootMargin: "-12px 0px -88% 0px",
+        threshold: 0,
+      }
+    );
+
+    lightSections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const closeMenu = useCallback(() => {
+    setMenuState((prev) => {
+      if (prev !== "open") return prev;
+      return "closing";
+    });
+  }, []);
+
+  // Handle closing animation completion
+  useEffect(() => {
+    if (menuState === "open") {
+      wasMenuOpenRef.current = true;
+      return;
+    }
+    if (menuState === "closed" && wasMenuOpenRef.current) {
+      wasMenuOpenRef.current = false;
+      window.requestAnimationFrame(() => {
+        menuButtonRef.current?.focus();
+      });
+      return;
+    }
+    if (menuState !== "closing") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const delay = reduced ? 160 : 460;
+    const timer = window.setTimeout(() => {
+      setMenuState("closed");
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [menuState]);
+
+  // Body scroll lock (without layout shift), background inert, Esc, and focus trap
+  useEffect(() => {
+    if (!isMenuMounted) return;
+
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const mainEl = document.getElementById("main-content");
+    const footerEl = document.querySelector("footer");
+    const headerEl = navBarRef.current;
+
+    mainEl?.setAttribute("inert", "");
+    footerEl?.setAttribute("inert", "");
+    headerEl?.setAttribute("inert", "");
+
+    // Focus close button on open
+    if (isMenuOpen) {
+      window.requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
+    }
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { name: "HOW IT WORKS", href: "/#how-it-works" },
-    { name: "MATCHING", href: "/#smart-matching" },
-    { name: "SCHOLAR'S BOOK", href: "/#scholars-book" },
-    { name: "TRUST & SAFETY", href: "/#trust-safety" },
-    { name: "FOR TUTORS", href: "/#for-tutors" },
-  ];
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      mainEl?.removeAttribute("inert");
+      footerEl?.removeAttribute("inert");
+      headerEl?.removeAttribute("inert");
+    };
+  }, [isMenuMounted, isMenuOpen, closeMenu]);
 
-  const getDashboardHref = () => {
-    if (role === "tutor") return "/dashboard/tutor";
-    if (role === "admin") return "/admin";
-    return "/dashboard/student";
-  };
+  // Close menu on route change
+  useEffect(() => {
+    setMenuState("closed");
+  }, [pathname]);
+
+  const pillClass = overLightSection
+    ? lowEndFallback
+      ? "liquid-glass-light liquid-glass-fallback-light text-ink-900"
+      : "liquid-glass-light text-ink-900"
+    : lowEndFallback
+      ? "liquid-glass-dark liquid-glass-fallback text-platinum"
+      : "liquid-glass-dark text-platinum";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 flex justify-center px-3 sm:px-6 pt-3 sm:pt-5 pointer-events-none">
-      <nav
-        aria-label="Main Navigation"
-        className={`pointer-events-auto chrome-edge flex items-center justify-between gap-2 sm:gap-5 px-3 sm:px-6 py-2 rounded-full glass-pill transition-all duration-300 max-w-6xl w-full ${
-          scrolled ? "shadow-depth-mocha" : ""
-        }`}
+    <>
+      <header
+        ref={navBarRef}
+        className="fixed left-0 right-0 z-40 flex justify-center pointer-events-none px-3"
+        style={{ top: "max(12px, env(safe-area-inset-top))" }}
       >
-        {/* Brand Crest */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 sm:gap-2.5 group focus-on-mocha rounded-full py-1 pr-1 min-w-0 min-h-[44px]"
+        <nav
+          aria-label="Primary Navigation"
+          style={{ width: "min(1120px, 100% - 24px)" }}
+          className={`pointer-events-auto rounded-full px-2.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-4 transition-colors duration-300 ${pillClass}`}
         >
-          <div className="w-8 h-8 rounded-full chrome-btn-fill flex items-center justify-center group-hover:scale-105 transition-transform flex-shrink-0">
-            <BookOpen className="w-4 h-4 text-mocha-ink stroke-[2.4]" />
-          </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-display tracking-wide text-xs sm:text-base text-platinum group-hover:text-lavender transition-colors leading-none truncate">
-              SCHOLAR&apos;S BOOK
-            </span>
-            <span className="hidden sm:block font-mono text-[9px] text-lavender/90 tracking-widest uppercase">
-              LEARN · TRACK · TRUST
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`px-3 py-2 rounded-full font-mono text-[11px] tracking-wider transition-all duration-200 focus-on-mocha ${
-                  isActive
-                    ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-                    : "text-platinum/90 hover:text-lavender hover:bg-lavender/10"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-
-          {role !== "guest" && (
-            <Link
-              href={getDashboardHref()}
-              className="px-3 py-2 rounded-full font-mono text-[11px] tracking-wider text-mocha-ink bg-lavender hover:bg-platinum flex items-center gap-1 transition-all shadow-sm focus-on-mocha"
+          {/* Wordmark + small book icon */}
+          <Link
+            href="/"
+            className={`inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full py-1 pr-1 sm:pr-2 min-h-[40px] min-w-0 ${
+              overLightSection ? "focus-on-light" : "focus-on-dark"
+            }`}
+          >
+            <span
+              className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                overLightSection ? "bg-ink-900 text-ice" : "bg-ice text-ink-900"
+              }`}
             >
-              <Sparkles className="w-3 h-3 text-mocha-ink" />
-              DASHBOARD
-            </Link>
-          )}
-        </div>
+              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2]" />
+            </span>
+            <span className="font-display font-bold tracking-[-0.02em] text-xs sm:text-base whitespace-nowrap truncate">
+              Scholar&apos;s Book
+            </span>
+          </Link>
 
-        {/* Right CTA cluster */}
-        <div className="hidden sm:flex items-center gap-2.5">
-          {role === "guest" ? (
-            <>
-              <Link
-                href="/login"
-                className="px-3.5 py-2 rounded-full text-xs font-mono tracking-wider text-platinum hover:text-lavender hover:bg-lavender/10 transition-all focus-on-mocha min-h-[44px] inline-flex items-center"
-              >
-                SIGN IN
-              </Link>
-              <Link
-                href="/register/student"
-                className="chrome-btn-fill px-4 py-2 rounded-full text-xs tracking-wider font-mono flex items-center gap-1.5 focus-on-mocha min-h-[44px]"
-              >
-                <span>GET A TUTOR</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </>
-          ) : (
+          {/* Right controls */}
+          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
             <Link
-              href={getDashboardHref()}
-              className="chrome-btn-fill px-4 py-2 rounded-full text-xs tracking-wider font-mono flex items-center gap-1.5 focus-on-mocha min-h-[44px]"
+              href="/login"
+              className={`hidden lg:inline-flex items-center px-3 py-2 text-xs font-medium tracking-wide rounded-full transition-colors ${
+                overLightSection
+                  ? "text-ink-900/85 hover:text-ink-900 focus-on-light"
+                  : "text-platinum/85 hover:text-ice focus-on-dark"
+              }`}
             >
-              {role === "tutor" ? (
-                <UserCheck className="w-3.5 h-3.5 text-mocha-ink" />
-              ) : role === "admin" ? (
-                <Shield className="w-3.5 h-3.5 text-mocha-ink" />
-              ) : (
-                <GraduationCap className="w-3.5 h-3.5 text-mocha-ink" />
-              )}
-              <span className="capitalize">{role} Portal</span>
+              Sign in
             </Link>
-          )}
-        </div>
 
-        {/* Mobile Menu Button (>= 44px touch target) */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(true)}
-          className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-platinum hover:bg-lavender/15 transition-colors focus-on-mocha"
-          aria-label="Open navigation menu"
-          aria-expanded={mobileMenuOpen}
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-      </nav>
+            <Link
+              href="/register/student"
+              className={`inline-flex items-center gap-1 sm:gap-1.5 min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-5 py-2 rounded-full bg-ice text-ink-900 text-[11px] sm:text-xs font-semibold tracking-wide hover:bg-platinum transition-colors whitespace-nowrap ${
+                overLightSection ? "focus-on-light" : "focus-on-dark"
+              }`}
+            >
+              <span>Get a tutor</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
 
-      {/* Full-Screen Mobile Navigation Menu */}
-      {mobileMenuOpen && (
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuState("open")}
+              aria-expanded={isMenuOpen}
+              aria-controls="site-diagonal-menu"
+              aria-label="Open navigation menu"
+              className={`inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-2.5 sm:px-4 rounded-full border text-xs font-medium tracking-wide transition-colors ${
+                overLightSection
+                  ? "border-ink-900/25 text-ink-900 hover:bg-ink-900/10 focus-on-light"
+                  : "border-platinum/30 text-platinum hover:bg-ice/15 focus-on-dark"
+              }`}
+            >
+              <Menu className="w-4 h-4" />
+              <span className="hidden sm:inline">Menu</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Diagonal Full-Screen Navigation Menu */}
+      {isMenuMounted && (
         <div
+          id="site-diagonal-menu"
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile Navigation Menu"
-          className="lg:hidden fixed inset-0 z-50 pointer-events-auto bg-mocha/95 backdrop-blur-xl flex flex-col justify-between p-6 overflow-y-auto"
+          aria-label="Site navigation"
+          style={{
+            background:
+              "linear-gradient(142deg, #0B1424 0%, #0B1424 49.85%, #7A9CCB 49.85%, #7A9CCB 50.05%, #14223C 50.05%, #14223C 100%)",
+            paddingTop: "max(16px, env(safe-area-inset-top))",
+            paddingBottom: "max(20px, env(safe-area-inset-bottom))",
+            paddingLeft: "max(20px, env(safe-area-inset-left))",
+            paddingRight: "max(20px, env(safe-area-inset-right))",
+            overscrollBehavior: "contain",
+          }}
+          className={`fixed inset-0 z-[60] h-[100svh] w-full flex flex-col justify-between overflow-y-auto ${
+            menuState === "open" ? "diagonal-menu-enter" : "diagonal-menu-exit"
+          }`}
         >
-          <div className="flex items-center justify-between pb-4 border-b border-platinum/20">
+          {/* Top Bar inside Menu */}
+          <div className="max-w-[1120px] w-full mx-auto flex items-center justify-between pt-2">
             <Link
               href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 focus-on-mocha rounded-full"
+              onClick={closeMenu}
+              className="inline-flex items-center gap-2.5 text-platinum rounded-full py-1 pr-2 min-h-[44px] focus-on-dark"
             >
-              <div className="w-9 h-9 rounded-full chrome-btn-fill flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-mocha-ink stroke-[2.4]" />
-              </div>
-              <span className="font-display text-base text-platinum">
-                SCHOLAR&apos;S BOOK
+              <span className="w-8 h-8 rounded-full bg-ice text-ink-900 flex items-center justify-center">
+                <BookOpen className="w-4 h-4 stroke-[2.2]" />
+              </span>
+              <span className="font-display font-bold tracking-[-0.02em] text-base">
+                Scholar&apos;s Book
               </span>
             </Link>
+
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-platinum/40 text-platinum hover:bg-lavender/15 focus-on-mocha"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-platinum/30 text-platinum hover:bg-ice/15 transition-colors focus-on-dark"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-2 my-6">
-            {navLinks.map((link) => (
+          {/* Left-Aligned Staggered Space Grotesk Links */}
+          <nav
+            aria-label="Full screen navigation"
+            className="max-w-[1120px] w-full mx-auto my-auto py-6 flex flex-col items-start gap-2 sm:gap-3"
+          >
+            {MENU_LINKS.map((item, idx) => (
               <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[48px] px-4 py-3 rounded-2xl font-display text-xl text-platinum hover:text-lavender hover:bg-lavender/10 transition-colors flex items-center justify-between focus-on-mocha"
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                style={{
+                  transitionDelay: isMenuOpen ? `${idx * 60}ms` : "0ms",
+                  transform: isMenuOpen
+                    ? "translate3d(0, 0, 0)"
+                    : "translate3d(24px, -16px, 0)",
+                  opacity: isMenuOpen ? 1 : 0,
+                }}
+                className="font-display font-semibold text-[clamp(1.65rem,4.5vw,3.25rem)] tracking-[-0.02em] leading-[1.15] text-platinum hover:text-ice transition-all duration-500 min-h-[44px] inline-flex items-center focus-on-dark"
               >
-                <span>{link.name}</span>
-                <ArrowUpRight className="w-5 h-5 text-lavender" />
+                {item.label}
               </Link>
             ))}
-          </div>
+          </nav>
 
-          <div className="space-y-3 pt-4 border-t border-platinum/20">
-            <Link
-              href="/register/student"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[48px] px-6 py-3 rounded-full chrome-btn-fill text-center font-mono text-xs tracking-wider uppercase flex items-center justify-center gap-2 focus-on-mocha"
-            >
-              <span>I need a tutor</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/register/tutor"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full min-h-[48px] px-6 py-3 rounded-full border border-platinum/75 text-platinum text-center font-mono text-xs tracking-wider uppercase flex items-center justify-center gap-2 hover:bg-lavender/15 focus-on-mocha"
-            >
-              <span>I want to teach</span>
-              <ArrowUpRight className="w-4 h-4 text-lavender" />
-            </Link>
-            <div className="flex items-center justify-between pt-2 text-xs font-mono">
+          {/* Bottom Actions & Policy Links */}
+          <div className="max-w-[1120px] w-full mx-auto border-t border-platinum/15 pt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] inline-flex items-center text-platinum hover:text-lavender focus-on-mocha"
+                onClick={closeMenu}
+                className="min-h-[44px] px-4 inline-flex items-center text-sm font-medium text-platinum/90 hover:text-ice transition-colors focus-on-dark"
               >
-                Sign In →
+                Sign in
               </Link>
               <Link
-                href={getDashboardHref()}
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] inline-flex items-center text-lavender focus-on-mocha"
+                href="/register/student"
+                onClick={closeMenu}
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-ice text-ink-900 text-xs sm:text-sm font-semibold hover:bg-platinum transition-colors inline-flex items-center gap-1.5 focus-on-dark"
               >
-                Active Role: {role} →
+                <span>I need a tutor</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
+              <Link
+                href="/register/tutor"
+                onClick={closeMenu}
+                className="min-h-[44px] px-5 py-2.5 rounded-full border border-platinum/35 text-platinum text-xs sm:text-sm font-medium hover:bg-ice/10 hover:border-ice transition-colors inline-flex items-center gap-1.5 focus-on-dark"
+              >
+                <span>I want to teach</span>
+                <ArrowUpRight className="w-4 h-4 text-ice" />
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {POLICY_LINKS.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  onClick={closeMenu}
+                  className="min-h-[44px] inline-flex items-center text-xs text-platinum/70 hover:text-ice transition-colors focus-on-dark"
+                >
+                  {p.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

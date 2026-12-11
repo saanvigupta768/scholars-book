@@ -37,39 +37,39 @@ export default function GrievanceRedressalPage() {
       toc={toc}
     >
       <section id="statutory-mandate" className="space-y-3">
-        <h2 className="font-display text-2xl text-mocha-ink">
+        <h2 className="font-display text-2xl text-ink-900">
           1. Statutory Mandate &amp; Scope
         </h2>
-        <p className="text-sm leading-relaxed text-mocha-shade">
+        <p className="text-sm leading-relaxed text-ink-700">
           <em>DRAFT - to be reviewed by a qualified lawyer before launch.</em> Pursuant to Rule 3(2) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and Section 13 of the Digital Personal Data Protection Act, 2023, Scholar&apos;s Book has appointed a designated Grievance Officer to address user complaints and data privacy disputes.
         </p>
       </section>
 
       <section id="officer-details" className="space-y-4">
-        <h2 className="font-display text-2xl text-mocha-ink">
+        <h2 className="font-display text-2xl text-ink-900">
           2. Grievance Officer Details (Placeholder)
         </h2>
 
-        <div className="p-5 rounded-3xl bg-platinum-highlight border border-mocha/20 space-y-3 text-xs">
-          <div className="flex items-center gap-2 text-mocha-ink font-mono font-medium uppercase text-[11px]">
+        <div className="p-5 rounded-3xl bg-platinum border border-ink-900/20 space-y-3 text-xs">
+          <div className="flex items-center gap-2 text-ink-900 font-mono font-medium uppercase text-[11px]">
             <Award className="w-4 h-4" /> Designated Grievance &amp; Compliance Officer [Placeholder]
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-mocha-ink">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-ink-900">
             <div>
-              <span className="text-mocha-shade block font-mono text-[10px]">Officer Name:</span>
+              <span className="text-ink-700 block font-mono text-[10px]">Officer Name:</span>
               <strong>Grievance Officer Placeholder (To Be Appointed)</strong>
             </div>
             <div>
-              <span className="text-mocha-shade block font-mono text-[10px]">Email Address:</span>
-              <code className="text-mocha-ink font-semibold">grievance@scholarsbook.demo</code>
+              <span className="text-ink-700 block font-mono text-[10px]">Email Address:</span>
+              <code className="text-ink-900 font-semibold">grievance@scholarsbook.demo</code>
             </div>
             <div>
-              <span className="text-mocha-shade block font-mono text-[10px]">Registered Office:</span>
+              <span className="text-ink-700 block font-mono text-[10px]">Registered Office:</span>
               <span>Office Address Placeholder, New Delhi, India</span>
             </div>
             <div>
-              <span className="text-mocha-shade block font-mono text-[10px]">Operating Hours:</span>
+              <span className="text-ink-700 block font-mono text-[10px]">Operating Hours:</span>
               <span>Monday to Friday (10:00 AM – 06:00 PM IST)</span>
             </div>
           </div>
@@ -77,29 +77,29 @@ export default function GrievanceRedressalPage() {
       </section>
 
       <section id="escalation-procedure" className="space-y-3">
-        <h2 className="font-display text-2xl text-mocha-ink">
+        <h2 className="font-display text-2xl text-ink-900">
           3. Escalation &amp; Resolution Timelines
         </h2>
-        <p className="text-sm leading-relaxed text-mocha-shade">
+        <p className="text-sm leading-relaxed text-ink-700">
           Every grievance submitted through this channel will receive an automated ticket acknowledgement within 24 hours. Under statutory requirements, complaints will be investigated and resolved within a maximum period of 72 hours from receipt.
         </p>
       </section>
 
       <section id="redressal-form" className="space-y-4 pt-2">
-        <h2 className="font-display text-2xl text-mocha-ink">
+        <h2 className="font-display text-2xl text-ink-900">
           4. Official Redressal Submission Form
         </h2>
-        <p className="text-xs text-mocha-shade">
+        <p className="text-xs text-ink-700">
           Please submit all pertinent details regarding session disputes, privacy concerns, or educator conduct.
         </p>
 
         {submitted ? (
-          <div className="p-6 rounded-3xl bg-lavender/75 border border-mocha/25 text-center space-y-3">
-            <CheckCircle2 className="w-12 h-12 text-mocha-ink mx-auto" />
-            <h4 className="font-display text-xl text-mocha-ink">
+          <div className="p-6 rounded-3xl bg-ice/75 border border-ink-900/25 text-center space-y-3">
+            <CheckCircle2 className="w-12 h-12 text-ink-900 mx-auto" />
+            <h4 className="font-display text-xl text-ink-900">
               Grievance Registered (Mock)
             </h4>
-            <p className="text-xs text-mocha-shade">
+            <p className="text-xs text-ink-700">
               Your mock grievance reference number is <strong>{ticketId}</strong>. Our compliance desk placeholder has logged your query.
             </p>
             <button
@@ -108,13 +108,13 @@ export default function GrievanceRedressalPage() {
                 setSubmitted(false);
                 setStatement("");
               }}
-              className="text-xs font-mono text-mocha-ink underline focus-on-platinum"
+              className="text-xs font-mono text-ink-900 underline focus-on-light"
             >
               Submit another grievance
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-5 rounded-3xl bg-platinum-highlight border border-mocha/20 space-y-4">
+          <form onSubmit={handleSubmit} className="p-5 rounded-3xl bg-platinum border border-ink-900/20 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 label="Full Legal Name"
@@ -157,12 +157,12 @@ export default function GrievanceRedressalPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase font-medium text-mocha-ink block">
+              <label className="text-xs font-mono uppercase font-medium text-ink-900 block">
                 Detailed Statement of Facts
               </label>
               <textarea
                 rows={4}
-                className="w-full p-3.5 rounded-2xl border border-mocha/25 bg-platinum-highlight text-mocha-ink text-sm focus:outline-none focus:border-mocha-ink focus:ring-2 focus:ring-mocha-ink/25 placeholder:text-mocha/60"
+                className="w-full p-3.5 rounded-2xl border border-ink-900/25 bg-platinum text-ink-900 text-sm focus:outline-none focus:border-ink-900 focus:ring-2 focus:ring-mocha-ink/25 placeholder:text-ink-900/60"
                 placeholder="Describe dates, tuition ID, and factual circumstances..."
                 value={statement}
                 onChange={(e) => setStatement(e.target.value)}

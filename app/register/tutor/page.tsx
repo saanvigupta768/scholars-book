@@ -215,49 +215,49 @@ export default function TutorRegistrationWizard() {
 
   if (registeredTutorId) {
     return (
-      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center radial-lavender-hero">
+      <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center ">
         <div className="max-w-xl w-full">
           <Card variant="platinum" padding="lg" className="text-center space-y-6">
-            <div className="w-16 h-16 rounded-full bg-lavender text-mocha-ink border border-mocha/20 flex items-center justify-center mx-auto shadow-depth-card">
-              <CheckCircle2 className="w-9 h-9 text-mocha-ink stroke-[2.2]" />
+            <div className="w-16 h-16 rounded-full bg-ice text-ink-900 border border-ink-900/20 flex items-center justify-center mx-auto shadow-depth-card">
+              <CheckCircle2 className="w-9 h-9 text-ink-900 stroke-[2.2]" />
             </div>
 
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-lavender text-mocha-ink font-medium border border-mocha/15">
+              <span className="font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-ice text-ink-900 font-medium border border-ink-900/15">
                 Tutor Application Submitted • KYC In Review
               </span>
-              <h2 className="font-display text-3xl text-mocha-ink mt-3 mb-1">
+              <h2 className="font-display text-3xl text-ink-900 mt-3 mb-1">
                 Welcome, Educator
               </h2>
-              <p className="text-xs sm:text-sm text-mocha-shade max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-ink-700 max-w-md mx-auto">
                 Your credentials and Police Clearance Document have been staged for compliance audit. Your assigned Tutor ID:
               </p>
             </div>
 
-            <div className="p-5 rounded-3xl bg-platinum-highlight border border-mocha/20 text-center space-y-2">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-mocha-shade">
-                Assigned Tutor ID [Demo]:
+            <div className="p-5 rounded-3xl bg-platinum border border-ink-900/20 text-center space-y-2">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-ink-700">
+                Assigned Tutor ID:
               </span>
               <div className="flex items-center justify-center gap-3">
-                <span className="font-mono text-2xl sm:text-3xl font-medium text-mocha-ink tracking-wider">
+                <span className="font-mono text-2xl sm:text-3xl font-medium text-ink-900 tracking-wider">
                   {registeredTutorId}
                 </span>
                 <button
                   type="button"
                   onClick={copyToClipboard}
-                  className="p-2 rounded-xl hover:bg-lavender/50 transition-colors text-mocha-ink focus-on-platinum"
+                  className="p-2 rounded-xl hover:bg-ice/50 transition-colors text-ink-900 focus-on-light"
                   title="Copy Tutor ID"
                 >
-                  {copiedId ? <Check className="w-4 h-4 text-mocha-ink" /> : <Copy className="w-4 h-4" />}
+                  {copiedId ? <Check className="w-4 h-4 text-ink-900" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
-              <p className="text-[11px] text-mocha-shade font-mono">
+              <p className="text-[11px] text-ink-700 font-mono">
                 Isolated generation via <code>generateTutorID()</code>
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-lavender/65 border border-mocha/20 text-xs text-mocha-ink text-left flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-mocha-ink flex-shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-ice/65 border border-ink-900/20 text-xs text-ink-900 text-left flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-ink-900 flex-shrink-0 mt-0.5" />
               <div>
                 <strong>Refundable Registration Guarantee:</strong> Under our Tutor Service Agreement, if the platform does not allocate verified tuition engagements within your registration term, 100% of the annual fee is refunded.
               </div>
@@ -281,13 +281,13 @@ export default function TutorRegistrationWizard() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-16 px-4 radial-lavender-hero">
+    <div className="min-h-screen pt-28 pb-16 px-4 ">
       <div className="max-w-3xl mx-auto space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono uppercase tracking-widest">
-            <UserCheck className="w-3.5 h-3.5 text-lavender" /> Faculty Accreditation Wizard
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono uppercase tracking-widest">
+            <UserCheck className="w-3.5 h-3.5 text-ice" /> Faculty Accreditation Wizard
           </div>
-          <h1 className="chrome-heading text-3xl sm:text-4xl">
+          <h1 className="ink-heading text-3xl sm:text-4xl">
             Educator Application &amp; KYC
           </h1>
           <p className="text-xs sm:text-sm text-platinum/85">
@@ -304,7 +304,7 @@ export default function TutorRegistrationWizard() {
         </Card>
 
         {draftSavedNotice && (
-          <div className="p-3 rounded-2xl mocha-surface text-lavender text-xs font-mono text-center">
+          <div className="p-3 rounded-2xl ink-card-dark text-ice text-xs font-mono text-center">
             ✓ Tutor registration draft saved in memory (no browser storage usage).
           </div>
         )}
@@ -312,11 +312,11 @@ export default function TutorRegistrationWizard() {
         <Card variant="platinum" padding="lg" tilt={false}>
           {currentStep === 0 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 1: Educator Personal Profile
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Your legal identity as per government records.
                 </p>
               </div>
@@ -397,17 +397,17 @@ export default function TutorRegistrationWizard() {
 
           {currentStep === 1 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 2: KYC Verification &amp; Payout Details
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   UI Mock: Files are selected locally and stored securely in Phase 2. Sensitive numbers are automatically masked.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-lavender/65 border border-mocha/25 text-xs text-mocha-ink flex items-start gap-2.5">
-                <Lock className="w-4 h-4 text-mocha-ink flex-shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-2xl bg-ice/65 border border-ink-900/25 text-xs text-ink-900 flex items-start gap-2.5">
+                <Lock className="w-4 h-4 text-ink-900 flex-shrink-0 mt-0.5" />
                 <span>
                   <strong>Strict Privacy Guarantee:</strong> Full Aadhaar, PAN, and Bank Account numbers are never displayed unmasked anywhere after entry.
                 </span>
@@ -416,13 +416,13 @@ export default function TutorRegistrationWizard() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase font-medium text-mocha-ink">
+                    <label className="text-xs font-mono uppercase font-medium text-ink-900">
                       Aadhaar Number (12 Digits)
                     </label>
                     <button
                       type="button"
                       onClick={() => setMaskAadhaarView(!maskAadhaarView)}
-                      className="text-[11px] font-mono text-mocha-ink hover:underline flex items-center gap-1 focus-on-platinum"
+                      className="text-[11px] font-mono text-ink-900 hover:underline flex items-center gap-1 focus-on-light"
                     >
                       {maskAadhaarView ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                       {maskAadhaarView ? "Masked" : "Unmasked"}
@@ -438,13 +438,13 @@ export default function TutorRegistrationWizard() {
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono uppercase font-medium text-mocha-ink">
+                    <label className="text-xs font-mono uppercase font-medium text-ink-900">
                       PAN Card Number (10 Characters)
                     </label>
                     <button
                       type="button"
                       onClick={() => setMaskPanView(!maskPanView)}
-                      className="text-[11px] font-mono text-mocha-ink hover:underline flex items-center gap-1 focus-on-platinum"
+                      className="text-[11px] font-mono text-ink-900 hover:underline flex items-center gap-1 focus-on-light"
                     >
                       {maskPanView ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                       {maskPanView ? "Masked" : "Unmasked"}
@@ -459,8 +459,8 @@ export default function TutorRegistrationWizard() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-platinum-highlight border border-mocha/20 space-y-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-mocha-ink font-medium block">
+              <div className="p-4 rounded-2xl bg-platinum border border-ink-900/20 space-y-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-ink-900 font-medium block">
                   Tutor Wallet Payout Destination:
                 </span>
 
@@ -492,13 +492,13 @@ export default function TutorRegistrationWizard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-mono uppercase font-medium text-mocha-ink">
+                      <label className="text-xs font-mono uppercase font-medium text-ink-900">
                         Bank Account Number
                       </label>
                       <button
                         type="button"
                         onClick={() => setMaskAccView(!maskAccView)}
-                        className="text-[11px] font-mono text-mocha-ink hover:underline focus-on-platinum"
+                        className="text-[11px] font-mono text-ink-900 hover:underline focus-on-light"
                       >
                         {maskAccView ? "Masked" : "Plain"}
                       </button>
@@ -518,23 +518,23 @@ export default function TutorRegistrationWizard() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-platinum-highlight border border-dashed border-mocha/35 space-y-2">
+              <div className="p-4 rounded-2xl bg-platinum border border-dashed border-ink-900/35 space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-mono uppercase font-medium text-mocha-ink flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-mocha-ink" />
+                  <label className="text-xs font-mono uppercase font-medium text-ink-900 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-ink-900" />
                     Police Verification Certificate (PCC)
                   </label>
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-medium">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-medium">
                     Mandatory for Home Visits
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-platinum border border-mocha/20 text-xs">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-platinum border border-ink-900/20 text-xs">
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-mocha-ink" />
-                    <span className="font-mono text-mocha-ink font-medium">{policeFileName}</span>
+                    <FileText className="w-4 h-4 text-ink-900" />
+                    <span className="font-mono text-ink-900 font-medium">{policeFileName}</span>
                   </div>
-                  <label className="cursor-pointer px-3 py-1 rounded-full bg-lavender border border-mocha/25 text-mocha-ink text-[11px] font-mono font-medium">
+                  <label className="cursor-pointer px-3 py-1 rounded-full bg-ice border border-ink-900/25 text-ink-900 text-[11px] font-mono font-medium">
                     <span>Browse Mock File</span>
                     <input
                       type="file"
@@ -546,7 +546,7 @@ export default function TutorRegistrationWizard() {
                     />
                   </label>
                 </div>
-                <p className="text-[11px] text-mocha-shade font-mono">
+                <p className="text-[11px] text-ink-700 font-mono">
                   UI Preview Only: Document name recorded in-memory. Documents will be stored securely later.
                 </p>
               </div>
@@ -555,11 +555,11 @@ export default function TutorRegistrationWizard() {
 
           {currentStep === 2 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 3: Academic Qualifications
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Provide verified academic scores across 10th, 12th, and highest graduation degree.
                 </p>
               </div>
@@ -609,16 +609,16 @@ export default function TutorRegistrationWizard() {
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-platinum-highlight border border-dashed border-mocha/35 space-y-2">
-                <label className="text-xs font-mono uppercase font-medium text-mocha-ink block">
+              <div className="p-4 rounded-2xl bg-platinum border border-dashed border-ink-900/35 space-y-2">
+                <label className="text-xs font-mono uppercase font-medium text-ink-900 block">
                   Degree Transcript / Certificate (Mock Upload)
                 </label>
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-platinum border border-mocha/20 text-xs">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-platinum border border-ink-900/20 text-xs">
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-mocha-ink" />
-                    <span className="font-mono text-mocha-ink font-medium">{degreeFileName}</span>
+                    <FileText className="w-4 h-4 text-ink-900" />
+                    <span className="font-mono text-ink-900 font-medium">{degreeFileName}</span>
                   </div>
-                  <label className="cursor-pointer px-3 py-1 rounded-full bg-lavender border border-mocha/25 text-mocha-ink text-[11px] font-mono font-medium">
+                  <label className="cursor-pointer px-3 py-1 rounded-full bg-ice border border-ink-900/25 text-ink-900 text-[11px] font-mono font-medium">
                     <span>Select File</span>
                     <input
                       type="file"
@@ -636,11 +636,11 @@ export default function TutorRegistrationWizard() {
 
           {currentStep === 3 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 4: Student Selection Criteria &amp; Working Bands
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Configure your working localities, group batch tiers, and hourly/monthly rate expectations.
                 </p>
               </div>
@@ -660,14 +660,14 @@ export default function TutorRegistrationWizard() {
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-platinum-highlight border border-mocha/20 space-y-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-mocha-ink font-medium block">
+              <div className="p-4 rounded-2xl bg-platinum border border-ink-900/20 space-y-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-ink-900 font-medium block">
                   Small Group Batch Bands (Monthly Rates per Batch):
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3 rounded-2xl bg-platinum border border-mocha/20 space-y-2">
-                    <span className="text-[11px] font-mono font-medium block text-mocha-ink">
+                  <div className="p-3 rounded-2xl bg-platinum border border-ink-900/20 space-y-2">
+                    <span className="text-[11px] font-mono font-medium block text-ink-900">
                       Band 1: Up to 3 Students
                     </span>
                     <Input
@@ -684,8 +684,8 @@ export default function TutorRegistrationWizard() {
                     />
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-platinum border border-mocha/20 space-y-2">
-                    <span className="text-[11px] font-mono font-medium block text-mocha-ink">
+                  <div className="p-3 rounded-2xl bg-platinum border border-ink-900/20 space-y-2">
+                    <span className="text-[11px] font-mono font-medium block text-ink-900">
                       Band 2: 4 to 6 Students
                     </span>
                     <Input
@@ -702,8 +702,8 @@ export default function TutorRegistrationWizard() {
                     />
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-platinum border border-mocha/20 space-y-2">
-                    <span className="text-[11px] font-mono font-medium block text-mocha-ink">
+                  <div className="p-3 rounded-2xl bg-platinum border border-ink-900/20 space-y-2">
+                    <span className="text-[11px] font-mono font-medium block text-ink-900">
                       Band 3: 7 to 10 Students
                     </span>
                     <Input
@@ -723,7 +723,7 @@ export default function TutorRegistrationWizard() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-mono uppercase font-medium text-mocha-ink block">
+                <label className="text-xs font-mono uppercase font-medium text-ink-900 block">
                   Designated Working Localities / Colonies
                 </label>
                 <Input
@@ -742,32 +742,32 @@ export default function TutorRegistrationWizard() {
 
           {currentStep === 4 && (
             <div className="space-y-6">
-              <div className="border-b border-mocha/15 pb-3">
-                <h2 className="font-display text-xl text-mocha-ink">
+              <div className="border-b border-ink-900/15 pb-3">
+                <h2 className="font-display text-xl text-ink-900">
                   Step 5: Annual Educator Registration Guarantee
                 </h2>
-                <p className="text-xs text-mocha-shade">
+                <p className="text-xs text-ink-700">
                   Review the platform accreditation policy and 100% refund condition.
                 </p>
               </div>
 
-              <div className="p-6 rounded-3xl mocha-surface text-platinum space-y-4">
+              <div className="p-6 rounded-3xl ink-card-dark text-platinum space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-platinum/20">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-lavender" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-lavender font-medium">
+                    <ShieldCheck className="w-5 h-5 text-ice" />
+                    <span className="font-mono text-xs uppercase tracking-wider text-ice font-medium">
                       Annual Educator Registration Fee (Phase 2)
                     </span>
                   </div>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-lavender text-mocha-ink font-mono font-medium">
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-ice text-ink-900 font-mono font-medium">
                     Placeholder Screen
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Annual Accreditation &amp; Verification Processing [Demo]:</span>
-                    <span className="font-display text-2xl text-lavender">₹999 / year</span>
+                    <span className="text-sm font-medium">Annual Accreditation &amp; Verification Processing:</span>
+                    <span className="font-display text-2xl text-ice">₹999 / year</span>
                   </div>
                   <p className="text-xs text-platinum/85 leading-relaxed">
                     <strong>100% Refundable in Case of Zero Tuitions:</strong> Under our published Tutor Service Agreement, if Scholar&apos;s Book fails to allocate verified tuition engagements matching your criteria within your registration cycle, 100% of this fee is refunded to your bank account.
@@ -776,31 +776,31 @@ export default function TutorRegistrationWizard() {
               </div>
 
               <div className="space-y-3 pt-2">
-                <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20">
+                <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-2xl bg-platinum border border-ink-900/20">
                   <input
                     type="checkbox"
                     checked={formData.agreeAnnualFeeRefundable}
                     onChange={(e) => setFormData({ ...formData, agreeAnnualFeeRefundable: e.target.checked })}
                     className="mt-1 rounded accent-mocha w-4 h-4"
                   />
-                  <span className="text-xs text-mocha-ink leading-relaxed">
-                    I acknowledge that the annual registration fee of ₹999 [Demo] is fully refundable if zero tuitions are allocated, as stipulated in the{" "}
-                    <Link href="/tutor-agreement" className="text-mocha-ink underline font-bold" target="_blank">
+                  <span className="text-xs text-ink-900 leading-relaxed">
+                    I acknowledge that the annual registration fee of ₹999 is fully refundable if zero tuitions are allocated, as stipulated in the{" "}
+                    <Link href="/tutor-agreement" className="text-ink-900 underline font-bold" target="_blank">
                       Tutor Agreement
                     </Link>.
                   </span>
                 </label>
 
-                <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-2xl bg-platinum-highlight border border-mocha/20">
+                <label className="flex items-start gap-3 cursor-pointer p-3.5 rounded-2xl bg-platinum border border-ink-900/20">
                   <input
                     type="checkbox"
                     checked={formData.agreeCodeOfConduct}
                     onChange={(e) => setFormData({ ...formData, agreeCodeOfConduct: e.target.checked })}
                     className="mt-1 rounded accent-mocha w-4 h-4"
                   />
-                  <span className="text-xs text-mocha-ink leading-relaxed">
+                  <span className="text-xs text-ink-900 leading-relaxed">
                     I agree to strictly adhere to the{" "}
-                    <Link href="/code-of-conduct" className="text-mocha-ink underline font-bold" target="_blank">
+                    <Link href="/code-of-conduct" className="text-ink-900 underline font-bold" target="_blank">
                       Educator Code of Conduct
                     </Link>, maintaining punctuality, transparent syllabus logging in Scholar&apos;s Book, and ethical home visit protocols.
                   </span>
@@ -809,7 +809,7 @@ export default function TutorRegistrationWizard() {
             </div>
           )}
 
-          <div className="pt-6 border-t border-mocha/15 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+          <div className="pt-6 border-t border-ink-900/15 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
             <div className="flex items-center gap-3 w-full sm:w-auto">
               {currentStep > 0 && (
                 <Button

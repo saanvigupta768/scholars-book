@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bevan, Yellowtail, DM_Sans, DM_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { MockSessionProvider } from "@/lib/context/MockSessionContext";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,38 +7,35 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { DevRoleSwitcher } from "@/components/common/DevRoleSwitcher";
 
-const bevan = Bevan({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bevan",
+  weight: ["600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
-const yellowtail = Yellowtail({
+const inter = Inter({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-yellowtail",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "600", "700"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Scholar's Book — Verified Tutors. Tracked Progress. Safe Payments.",
+  title: "Scholar's Book — Find a tutor. Follow their progress.",
   description:
-    "India's verified home and online tutoring platform. Rigorous police and KYC verification, transparent syllabus tracking via Scholar's Book, and zero-risk refundable demo classes.",
+    "Connect with verified home and online tutors across India. Every tutor undergoes ID, qualification, and police verification before approval.",
+  robots:
+    process.env.NEXT_PUBLIC_DEMO_MODE === "true"
+      ? { index: false, follow: false }
+      : undefined,
   keywords: [
     "tutor in india",
     "verified home tutor",
@@ -49,17 +46,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Scholar's Book Team" }],
   openGraph: {
-    title: "Scholar's Book — Verified Tutors. Tracked Progress. Safe Payments.",
+    title: "Scholar's Book — Find a tutor. Follow their progress.",
     description:
-      "Connect with verified academic tutors across India. Track every session in the signature Scholar's Book log.",
+      "Connect with verified academic tutors across India. Track every session in the Scholar's Book log.",
     type: "website",
     locale: "en_IN",
     siteName: "Scholar's Book",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scholar's Book — Verified Tutors. Tracked Progress. Safe Payments.",
-    description: "Academic mentorship with police & KYC verification and secure payments.",
+    title: "Scholar's Book — Find a tutor. Follow their progress.",
+    description: "Verified academic mentorship with transparent session tracking.",
   },
 };
 
@@ -71,18 +68,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${bevan.variable} ${yellowtail.variable} ${dmSans.variable} ${dmMono.variable} antialiased bg-mocha text-platinum/85 selection:bg-lavender/35 selection:text-platinum min-h-screen flex flex-col font-sans`}
+        className={`${spaceGrotesk.variable} ${inter.variable} ${notoDevanagari.variable} antialiased bg-ink-900 text-platinum selection:bg-ice/30 selection:text-platinum min-h-screen flex flex-col font-sans`}
       >
         {/* Skip-to-content accessibility link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-platinum focus:text-mocha-ink focus:font-mono focus:text-xs focus:font-bold focus:shadow-depth-card"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-ice focus:text-ink-900 focus:text-xs focus:font-semibold focus:shadow-depth-card"
         >
           Skip to main content
         </a>
-
-        {/* Subtle film grain texture */}
-        <div className="grain-overlay" aria-hidden="true" />
 
         <MockSessionProvider>
           <SmoothScroll>

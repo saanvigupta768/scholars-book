@@ -43,14 +43,14 @@ export function Modal({
 
   const themeClasses =
     theme === "platinum"
-      ? "platinum-surface metallic-border-frame text-mocha-ink"
-      : "mocha-surface metallic-border-frame text-platinum";
+      ? "platinum-surface border border-ink-900/10 text-ink-900"
+      : "ink-card-dark border border-ink-900/10 text-platinum";
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-mocha-ink/70 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/70 backdrop-blur-md"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -59,7 +59,7 @@ export function Modal({
       >
         <div
           className={`flex items-start justify-between pb-4 border-b mb-5 ${
-            theme === "platinum" ? "border-mocha/15" : "border-platinum/20"
+            theme === "platinum" ? "border-ink-900/15" : "border-platinum/20"
           }`}
         >
           <div>
@@ -67,7 +67,7 @@ export function Modal({
             {description && (
               <p
                 className={`text-xs sm:text-sm mt-1 ${
-                  theme === "platinum" ? "text-mocha-shade" : "text-platinum/85"
+                  theme === "platinum" ? "text-ink-700" : "text-platinum/85"
                 }`}
               >
                 {description}
@@ -80,8 +80,8 @@ export function Modal({
             aria-label="Close dialog"
             className={`p-1.5 rounded-full transition-colors ${
               theme === "platinum"
-                ? "hover:bg-mocha/10 text-mocha-ink focus-on-platinum"
-                : "hover:bg-lavender/15 text-platinum focus-on-mocha"
+                ? "hover:bg-ink-900/10 text-ink-900 focus-on-light"
+                : "hover:bg-ice/15 text-platinum focus-on-dark"
             }`}
           >
             <X className="w-5 h-5" />

@@ -91,27 +91,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center radial-lavender-hero">
+    <div className="min-h-screen pt-28 pb-16 px-4 flex items-center justify-center ">
       <div className="max-w-md w-full space-y-6">
         {/* Mock Notice Banner */}
-        <div className="p-4 rounded-3xl mocha-surface text-xs text-platinum flex items-center gap-2.5">
-          <Sparkles className="w-4 h-4 text-lavender flex-shrink-0" />
+        <div className="p-4 rounded-3xl ink-card-dark text-xs text-platinum flex items-center gap-2.5">
+          <Sparkles className="w-4 h-4 text-ice flex-shrink-0" />
           <span>
-            <strong className="text-lavender">Phase 1 Mock Auth [Demo]:</strong> Live OTP and database will connect later. Any 6-digit OTP (e.g. <code>123456</code>) succeeds.
+            <strong className="text-ice">Phase 1 Mock Auth:</strong> Live OTP and database will connect later. Any 6-digit OTP (e.g. <code>123456</code>) succeeds.
           </span>
         </div>
 
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 focus-on-mocha rounded-full">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-lavender via-platinum to-lavender flex items-center justify-center shadow-lavender-glow">
-              <BookOpen className="w-5 h-5 text-mocha-ink stroke-[2.4]" />
+          <Link href="/" className="inline-flex items-center gap-2 focus-on-dark rounded-full">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-ice via-platinum to-steel flex items-center justify-center shadow-depth-card">
+              <BookOpen className="w-5 h-5 text-ink-900 stroke-[2.4]" />
             </div>
             <span className="font-display tracking-wide text-xl text-platinum">
               SCHOLAR&apos;S BOOK
             </span>
           </Link>
-          <h1 className="chrome-heading text-3xl sm:text-4xl pt-1">
+          <h1 className="ink-heading text-3xl sm:text-4xl pt-1">
             Sign In to Portal
           </h1>
           <p className="text-xs text-platinum/85">
@@ -120,17 +120,17 @@ export default function LoginPage() {
         </div>
 
         {/* Auth Mode Toggle */}
-        <div className="grid grid-cols-2 p-1 rounded-full mocha-surface text-xs font-mono">
+        <div className="grid grid-cols-2 p-1 rounded-full ink-card-dark text-xs font-mono">
           <button
             type="button"
             onClick={() => {
               setAuthMode("otp");
               setError(null);
             }}
-            className={`py-2 rounded-full transition-all focus-on-mocha ${
+            className={`py-2 rounded-full transition-all focus-on-dark ${
               authMode === "otp"
-                ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-                : "text-platinum/90 hover:text-lavender"
+                ? "bg-platinum text-ink-900 font-medium shadow-sm"
+                : "text-platinum/90 hover:text-ice"
             }`}
           >
             Mobile OTP Login
@@ -141,10 +141,10 @@ export default function LoginPage() {
               setAuthMode("email");
               setError(null);
             }}
-            className={`py-2 rounded-full transition-all focus-on-mocha ${
+            className={`py-2 rounded-full transition-all focus-on-dark ${
               authMode === "email"
-                ? "bg-platinum text-mocha-ink font-medium shadow-sm"
-                : "text-platinum/90 hover:text-lavender"
+                ? "bg-platinum text-ink-900 font-medium shadow-sm"
+                : "text-platinum/90 hover:text-ice"
             }`}
           >
             Email Login
@@ -167,7 +167,7 @@ export default function LoginPage() {
                   required
                 />
 
-                {error && <p className="text-xs text-mocha-ink font-mono underline">{error}</p>}
+                {error && <p className="text-xs text-ink-900 font-mono underline">{error}</p>}
 
                 <Button
                   type="submit"
@@ -181,8 +181,8 @@ export default function LoginPage() {
               </form>
             ) : (
               <form onSubmit={handleVerifyOtp} className="space-y-4">
-                <div className="p-3 rounded-2xl bg-lavender/75 border border-mocha/20 text-xs text-mocha-ink flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-mocha-ink flex-shrink-0" />
+                <div className="p-3 rounded-2xl bg-ice/75 border border-ink-900/20 text-xs text-ink-900 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-ink-900 flex-shrink-0" />
                   <span>{message || "OTP code dispatched to your phone."}</span>
                 </div>
 
@@ -197,7 +197,7 @@ export default function LoginPage() {
                   required
                 />
 
-                {error && <p className="text-xs text-mocha-ink font-mono underline">{error}</p>}
+                {error && <p className="text-xs text-ink-900 font-mono underline">{error}</p>}
 
                 <Button
                   type="submit"
@@ -212,7 +212,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setOtpSent(false)}
-                  className="w-full text-center text-xs font-mono text-mocha-shade hover:text-mocha-ink underline focus-on-platinum"
+                  className="w-full text-center text-xs font-mono text-ink-700 hover:text-ink-900 underline focus-on-light"
                 >
                   Change phone number
                 </button>
@@ -239,7 +239,7 @@ export default function LoginPage() {
                 required
               />
 
-              {error && <p className="text-xs text-mocha-ink font-mono underline">{error}</p>}
+              {error && <p className="text-xs text-ink-900 font-mono underline">{error}</p>}
 
               <Button
                 type="submit"
@@ -254,29 +254,29 @@ export default function LoginPage() {
           )}
 
           {/* Quick Demo Impersonation Links */}
-          <div className="mt-6 pt-5 border-t border-mocha/15">
-            <span className="text-[10px] uppercase font-mono tracking-wider text-mocha-shade block mb-2 text-center">
+          <div className="mt-6 pt-5 border-t border-ink-900/15">
+            <span className="text-[10px] uppercase font-mono tracking-wider text-ink-700 block mb-2 text-center">
               One-Click Demo Login (Dev Only):
             </span>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => handleDemoQuickLogin("student")}
-                className="py-1.5 px-2 rounded-xl bg-mocha text-platinum text-[11px] font-mono hover:bg-mocha-deep transition-colors focus-on-platinum"
+                className="py-1.5 px-2 rounded-xl bg-ink-900 text-platinum text-[11px] font-mono hover:bg-ink-950 transition-colors focus-on-light"
               >
                 Parent
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoQuickLogin("tutor")}
-                className="py-1.5 px-2 rounded-xl bg-lavender text-mocha-ink border border-mocha/20 text-[11px] font-mono font-medium hover:bg-platinum-highlight transition-colors focus-on-platinum"
+                className="py-1.5 px-2 rounded-xl bg-ice text-ink-900 border border-ink-900/20 text-[11px] font-mono font-medium hover:bg-platinum transition-colors focus-on-light"
               >
                 Tutor
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoQuickLogin("admin")}
-                className="py-1.5 px-2 rounded-xl bg-mocha-shade text-platinum text-[11px] font-mono hover:bg-mocha-deep transition-colors focus-on-platinum"
+                className="py-1.5 px-2 rounded-xl bg-ink-950 text-platinum text-[11px] font-mono hover:bg-ink-950 transition-colors focus-on-light"
               >
                 Admin
               </button>
@@ -288,16 +288,16 @@ export default function LoginPage() {
         <div className="text-center text-xs text-platinum/85 space-y-2">
           <p>
             Don&apos;t have an account yet?{" "}
-            <Link href="/register/student" className="text-lavender underline decoration-lavender/70 hover:text-platinum font-medium focus-on-mocha">
+            <Link href="/register/student" className="text-ice underline decoration-lavender/70 hover:text-platinum font-medium focus-on-dark">
               Register as Parent
             </Link>{" "}
             or{" "}
-            <Link href="/register/tutor" className="text-lavender underline decoration-lavender/70 hover:text-platinum font-medium focus-on-mocha">
+            <Link href="/register/tutor" className="text-ice underline decoration-lavender/70 hover:text-platinum font-medium focus-on-dark">
               Apply as Tutor
             </Link>
           </p>
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-platinum/75">
-            <ShieldCheck className="w-3.5 h-3.5 text-lavender" /> DPDP Act 2023 Compliant • No Password Stored
+            <ShieldCheck className="w-3.5 h-3.5 text-ice" /> DPDP Act 2023 Compliant • No Password Stored
           </div>
         </div>
       </div>

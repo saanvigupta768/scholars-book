@@ -27,7 +27,7 @@ export function TrustAndSafetySection() {
     {
       title: "Syllabus Inspection & Quality Control",
       subtitle: "Standardized Academic Rigor",
-      desc: "Ongoing syllabus monitoring guarantees tutors adhere to CBSE/ICSE board timelines, exam formats, and practical exercises.",
+      desc: "Ongoing syllabus tracking helps tutors align with CBSE/ICSE board timelines, exam formats, and practical exercises.",
       icon: BookOpenCheck,
     },
     {
@@ -39,13 +39,13 @@ export function TrustAndSafetySection() {
   ];
 
   return (
-    <section id="trust-safety" className="py-24 px-6 sm:px-12 relative overflow-hidden">
+    <section data-theme="dark" id="trust-safety" className="py-24 px-6 sm:px-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lavender/15 border border-platinum/35 text-lavender text-xs font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ice/15 border border-platinum/35 text-ice text-xs font-mono tracking-widest uppercase">
             Uncompromising Standards
           </div>
-          <h2 className="chrome-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
+          <h2 className="ink-heading text-[clamp(2rem,4vw,3.35rem)] overflow-hidden">
             <span data-reveal-line className="block">
               Five Pillars of Trust &amp; Safety
             </span>
@@ -65,27 +65,27 @@ export function TrustAndSafetySection() {
                 <Card variant="platinum" padding="lg" className="h-full flex flex-col justify-between group">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-mocha text-lavender flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-2xl bg-ink-900 text-ice flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                         <Icon className="w-6 h-6 stroke-[2]" />
                       </div>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-mocha-ink bg-lavender px-2.5 py-1 rounded-full font-medium border border-mocha/15">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-900 bg-ice px-2.5 py-1 rounded-full font-medium border border-ink-900/15">
                         Pillar 0{idx + 1}
                       </span>
                     </div>
 
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-mocha-shade font-medium mb-1">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-ink-700 font-medium mb-1">
                       {pillar.subtitle}
                     </div>
-                    <h3 className="font-display text-xl text-mocha-ink mb-2">
+                    <h3 className="font-display text-xl text-ink-900 mb-2">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-mocha-shade leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-3 border-t border-mocha/15 text-[11px] font-mono text-mocha-ink font-medium flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-mocha" />
+                  <div className="mt-6 pt-3 border-t border-ink-900/15 text-[11px] font-mono text-ink-900 font-medium flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-ink-900" />
                     Mandatory Platform Prerequisite
                   </div>
                 </Card>
@@ -96,10 +96,10 @@ export function TrustAndSafetySection() {
           <div data-reveal-card data-parallax-card>
             <Card variant="mocha" padding="lg" className="h-full flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-lavender/20 text-lavender flex items-center justify-center mb-5 border border-platinum/30">
+                <div className="w-12 h-12 rounded-2xl bg-ice/20 text-ice flex items-center justify-center mb-5 border border-platinum/30">
                   <Award className="w-6 h-6 stroke-[2.2]" />
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-lavender font-medium block mb-1">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-ice font-medium block mb-1">
                   Verified Educator Shield
                 </span>
                 <h3 className="font-display text-xl text-platinum mb-2">
@@ -110,7 +110,7 @@ export function TrustAndSafetySection() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-3 border-t border-platinum/20 text-[11px] font-mono text-lavender flex items-center justify-between">
+              <div className="mt-6 pt-3 border-t border-platinum/20 text-[11px] font-mono text-ice flex items-center justify-between">
                 <span>Admin Audited &amp; Re-Verified Annually</span>
               </div>
             </Card>
